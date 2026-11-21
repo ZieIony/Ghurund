@@ -64,7 +64,7 @@ namespace Ghurund::Engine::OpenGL {
     void OglRenderingContext::setParameters(uint32_t id, const ObjectParameters& parameters) {}
 
     void OglRenderingContext::draw(RenderGroup& renderGroup, MaterialVariantType vatiantType) {
-        for (auto& packet : renderGroup.objects) {
+        for (auto& packet : renderGroup.batches) {
             /*renderingContext.startFrame();
             Color clearColor = { 0xff1f1f1f };
             renderer->clear(&clearColor);

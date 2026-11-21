@@ -8,7 +8,7 @@ namespace Ghurund::Engine::DirectX {
         D3D_SRV_DIMENSION dimension;
 
         DxTextureConstantInfo(
-            const char *name,
+            const AString& name,
             unsigned int bindPoint,
             D3D12_SHADER_VISIBILITY visibility,
             D3D_SRV_DIMENSION dimension

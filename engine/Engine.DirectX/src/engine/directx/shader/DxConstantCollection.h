@@ -11,7 +11,9 @@
 namespace Ghurund::Engine::DirectX {
     class DxConstantCollection:public ConstantCollection {
     private:
-        uint32_t globalParametersSlot, objectParametersSlot;
+        static inline const uint32_t INVALID_SLOT = std::numeric_limits<uint32_t>::max();
+
+        uint32_t globalParametersSlot = INVALID_SLOT, objectParametersSlot = INVALID_SLOT;
 
     public:
         DxConstantCollection() {}

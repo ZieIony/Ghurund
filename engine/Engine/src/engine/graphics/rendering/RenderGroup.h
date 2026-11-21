@@ -23,7 +23,7 @@ namespace Ghurund::Engine {
 	struct DrawBatch {
 		Mesh* mesh;
 		Material* material;
-		List<uint32_t> instances;
+		List<uint32_t> objectIds;
 	};
 
 	class RenderGroup {
@@ -32,7 +32,7 @@ namespace Ghurund::Engine {
 		Camera* camera = nullptr;
 
 	public:
-		Map<BatchId, DrawBatch> objects;
+		Map<BatchId, DrawBatch> batches;
 
 		RenderGroup(DrawGroup group):group(group) {}
 

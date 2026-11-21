@@ -86,7 +86,7 @@ namespace Ghurund::Engine::DirectX {
 
         __declspec(property(get = getImage)) Ghurund::Core::Image* Image;*/
 
-        void set(CommandList& commandList, unsigned int index) {
+        void apply(CommandList& commandList, unsigned int index) {
             commandList.addResourceRef(textureResource.Get());
             commandList.get()->SetGraphicsRootDescriptorTable(index, descHandle.getGpuHandle());
         }

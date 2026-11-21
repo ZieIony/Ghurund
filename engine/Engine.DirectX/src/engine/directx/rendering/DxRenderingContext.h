@@ -53,7 +53,7 @@ namespace Ghurund::Engine::DirectX {
 
 		virtual void clear(const Ghurund::Core::Color* clearColor) override {
 			swapChain->CurrentFrame.clear(clearColor);
-			graphics.DescriptorAllocator.set(swapChain->CurrentFrame.RenderCommandList->get());   // TODO: apply allocator properly
+			graphics.DescriptorAllocator.apply(swapChain->CurrentFrame.RenderCommandList->get());   // TODO: apply allocator properly
 		}
 
 		virtual void setSize(Ghurund::Core::IntSize size) override;

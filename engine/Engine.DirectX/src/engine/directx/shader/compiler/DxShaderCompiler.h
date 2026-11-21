@@ -14,6 +14,7 @@
 #include "engine/graphics/mesh/VertexStream.h"
 #include "engine/directx/compute/DxComputeShader.h"
 #include "engine/directx/rendering/DxGraphicsShader.h"
+#include "engine/directx/memory/DxGPUMemoryManager.h"
 
 namespace Ghurund::Engine::DirectX {
 	using namespace Ghurund::Core;
@@ -24,7 +25,7 @@ namespace Ghurund::Engine::DirectX {
 	private:
 		DxGraphics& graphics;
 		ResourceManager& resourceManager;
-		IGPUMemoryManager& memoryManager;
+		DxGPUMemoryManager& memoryManager;
 		const CompilationTarget& target;
 
 		Array<ShaderInputSemanticEnum> makeLayout(const D3D12_INPUT_LAYOUT_DESC& desc);
@@ -45,7 +46,7 @@ namespace Ghurund::Engine::DirectX {
 		DxShaderCompiler(
 			DxGraphics& graphics,
 			ResourceManager& resourceManager,
-			IGPUMemoryManager& memoryManager,
+			DxGPUMemoryManager& memoryManager,
 			const CompilationTarget& target = CompilationTarget::SHADER_5_0
 		):graphics(graphics), resourceManager(resourceManager), memoryManager(memoryManager), target(target) {
 		}

@@ -69,7 +69,7 @@ namespace Ghurund::Engine::DirectX {
 		auto cubeMapLoader = makeIntrusive<DxCubeMapLoader>(resourceManager, *memoryManager);
 		resourceManager.Loaders.set<DxCubeMap>(cubeMapLoader.ref());
 
-		auto materialLoader = makeIntrusive<MaterialLoader>(resourceManager, *memoryManager);
+		auto materialLoader = makeIntrusive<MaterialLoader>(resourceManager);
 		resourceManager.Loaders.set<Material>(materialLoader.ref());
 		auto defaultMaterial = co_await resourceManager.load<Material>(ResourceManager::ENGINE_LIB_PATH / FilePath(L"/materials/DirectX/3d/forward/default.xml"));
 		materialLoader->DefaultMaterial = defaultMaterial.get();

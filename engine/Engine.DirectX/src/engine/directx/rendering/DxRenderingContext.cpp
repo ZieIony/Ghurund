@@ -23,7 +23,7 @@ namespace Ghurund::Engine::DirectX {
 	void DxRenderingContext::startFrame() {
 		swapChain->CurrentFrame.start();
 
-		graphics.DescriptorAllocator.set(swapChain->CurrentFrame.StartCommandList->get());   // TODO: apply allocator properly
+		graphics.DescriptorAllocator.apply(swapChain->CurrentFrame.StartCommandList->get());   // TODO: apply allocator properly
 		stats.startFrame();
 	}
 
@@ -55,15 +55,15 @@ namespace Ghurund::Engine::DirectX {
 			globalParameters[currentFrame]->setValue(&p, sizeof(GlobalParameters), 0);
 		}
 
-		for (auto& batch : renderGroup.objects) {
+		for (auto& batch : renderGroup.batches) {
 			stats.materialChanges++;
 			auto materialVariant = batch.value.material->getShader(variantType);
 			materialVariant->applyInputs();
 			auto shader = (DxGraphicsShader*)materialVariant;
 			bool shaderChanged = shader->apply(*commandList, *globalParameters[currentFrame], *objectParameters[currentFrame]);
-			stats.instancesRendered += batch.value.instances.Size;
+			stats.objectsRendered += batch.value.objectIds.Size;
 			auto mesh = (DxMesh*)batch.value.mesh;
-			mesh->draw(*commandList, shader->Layout, batch.value.instances);
+			mesh->draw(*commandList, shader->Layout, batch.value.objectIds);
 			stats.modelsRendered++;	// this mesh could have been rendered earlier with another material already
 		}
 	}

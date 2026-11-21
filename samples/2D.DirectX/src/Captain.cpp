@@ -15,7 +15,7 @@
 #include "engine/animation/AnimatorState.h"
 
 namespace Sample {
-	CoroutineTask<void> Captain::init(Scene& scene, PhysicsSystem2D& physicsSystem, ResourceManager& resourceManager, IGPUMemoryManager& memoryManager, World2D& world) {
+	CoroutineTask<void> Captain::init(Scene& scene, PhysicsSystem2D& physicsSystem, ResourceManager& resourceManager, World2D& world) {
 		addComponent<TransformComponent2D>();
 
 		auto& capsuleComponent = addComponent<RigidBodyComponent2D>();

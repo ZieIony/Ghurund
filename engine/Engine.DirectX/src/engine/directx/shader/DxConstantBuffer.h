@@ -10,8 +10,6 @@ namespace Ghurund::Engine::DirectX {
         ID3D12Resource *constantBufferUploadHeap = nullptr; // this is the memory on the gpu where our constant buffer will be placed.
         Buffer *buffer = nullptr;
 
-        //GraphicsMemory *memory;
-
         DxConstantBuffer(const DxConstantBuffer& other) = delete;
 
     protected:
@@ -37,6 +35,6 @@ namespace Ghurund::Engine::DirectX {
 			memcpy((uint8_t*)buffer->Data + offset, value, size);
 		}
 
-        void set(CommandList& commandList, uint32_t bindSlot);
+        void apply(CommandList& commandList, uint32_t bindSlot);
     };
 }

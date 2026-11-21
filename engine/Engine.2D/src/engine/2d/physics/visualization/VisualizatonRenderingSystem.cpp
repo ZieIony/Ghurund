@@ -51,16 +51,23 @@ namespace Ghurund::Engine::_2D {
 
             bool culled = false;
 
-            if (!culled) {
-                BatchId batchId = { visualization.Mesh->id, visualization.Material->id };
-                if (!group.objects.contains(batchId))
-                    group.objects.put(batchId, { visualization.Mesh, visualization.Material });
-                renderingContext.setParameters(visualization.Id, objParameters);
-                group.objects.get(batchId).instances.add(visualization.Id);
-            }
+            if (culled)
+                continue;
+
+            auto& object = visualization;
+			renderingContext.setParameters(object.Id, objParameters);
+			BatchId batchId = { object.Mesh->id, object.Material->id };
+			auto it = group.batches.find(batchId);
+			if (it == group.batches.end()) {
+				DrawBatch batch = { object.Mesh, object.Material };
+				batch.objectIds.add(object.Id);
+				group.batches.put(batchId, batch);
+			} else {
+				it->value.objectIds.add(object.Id);
+			}
         }
 
-		if (!group.objects.IsEmpty)
+		if (!group.batches.IsEmpty)
 			renderingContext.draw(group, MaterialVariantType::UNLIT);
     }
 }

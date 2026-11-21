@@ -11,13 +11,14 @@ namespace Ghurund::Engine {
 
 	class ValueConstant {
 	private:
-		const AString name;
-		const ConstantType type;
-		const size_t size, offset;
 		const void* defaultValue;
 		void* value = nullptr;
 
 	public:
+		const AString name;
+		const ConstantType type;
+		const size_t size, offset;
+
 		ValueConstant(
 			const AString& name,
 			ConstantType type,
@@ -77,30 +78,6 @@ namespace Ghurund::Engine {
 			delete value;
 			delete defaultValue;
 		}
-
-		inline const AString& getName() const {
-			return name;
-		}
-
-		__declspec(property(get = getName)) const AString& Name;
-
-		inline ConstantType getType() const {
-			return type;
-		}
-
-		__declspec(property(get = getType)) ConstantType Type;
-
-		inline size_t getSize() const {
-			return size;
-		}
-
-		__declspec(property(get = getSize)) size_t Size;
-
-		inline size_t getOffset() const {
-			return offset;
-		}
-
-		__declspec(property(get = getOffset)) size_t Offset;
 
 		inline const void* getValue() const {
 			return value;

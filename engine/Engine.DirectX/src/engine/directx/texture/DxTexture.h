@@ -73,7 +73,7 @@ namespace Ghurund::Engine::DirectX {
 
 		__declspec(property(get = getImages, put = setImages)) const List<IntrusivePointer<Ghurund::Core::Image>>& Images;
 
-		void set(CommandList& commandList, unsigned int index) {
+		void apply(CommandList& commandList, unsigned int index) {
 			commandList.addResourceRef(textureResource.Get());
 			commandList.get()->SetGraphicsRootDescriptorTable(index, descHandle.getGpuHandle());
 		}

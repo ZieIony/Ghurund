@@ -13,7 +13,7 @@ namespace Ghurund {
     public:
         size_t modelsCulled = 0;
         size_t modelsRendered = 0;
-        size_t instancesRendered = 0;
+        size_t objectsRendered = 0;
         size_t trianglesRendered = 0;
         size_t materialChanges = 0;
 
@@ -27,6 +27,7 @@ namespace Ghurund {
             renderingTime = 0;
             modelsCulled = 0;
             modelsRendered = 0;
+            objectsRendered = 0;
             trianglesRendered = 0;
             materialChanges = 0;
             timer.tick();

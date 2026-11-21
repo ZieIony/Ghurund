@@ -97,7 +97,7 @@ namespace Ghurund::Engine::DirectX {
             return heapMap.get(type)->allocate();
         }
 
-        void set(ID3D12GraphicsCommandList* commandList) {
+        void apply(ID3D12GraphicsCommandList* commandList) {
             ID3D12DescriptorHeap* heaps = { heapMap.begin()->value->get() };
             commandList->SetDescriptorHeaps(1, &heaps);
         }

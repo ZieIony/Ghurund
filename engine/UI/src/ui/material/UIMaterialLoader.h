@@ -15,10 +15,6 @@ namespace Ghurund::UI {
 		virtual CoroutineTask<void> onLoadParameter(Material& material, const DirectoryPath& workingDir, MaterialInput& input, const AString& value) override;
 
 	public:
-		UIMaterialLoader(
-			ResourceManager& resourceManager,
-			IGPUMemoryManager& memoryManager
-		):MaterialLoader(resourceManager, memoryManager) {
-		}
+		UIMaterialLoader(ResourceManager& resourceManager):MaterialLoader(resourceManager) {}
 	};
 }

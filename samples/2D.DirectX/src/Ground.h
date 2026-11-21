@@ -17,6 +17,6 @@ namespace Sample {
 
 		Ground(entt::registry& registry, entt::entity id):Entity(registry, id) {}
 
-		CoroutineTask<void> init(Scene& scene, PhysicsSystem2D& physicsSystem, IGraphicsResourceFactory& resourceFactory, ResourceManager& resourceManager, IGPUMemoryManager& memoryManager);
+		CoroutineTask<void> init(Scene& scene, PhysicsSystem2D& physicsSystem, IGraphicsResourceFactory& resourceFactory, ResourceManager& resourceManager);
 	};
 }

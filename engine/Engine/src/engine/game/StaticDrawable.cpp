@@ -15,11 +15,9 @@ namespace Ghurund::Engine {
 			XMFLOAT4X4 world;
 			XMStoreFloat4x4(&world, XMMatrixTranspose(w));
 
-			if(worldInput)
-				worldInput->Value = world;
 			BatchId batchId = { mesh->id, material->id };
-			if (!group.objects.contains(batchId))
-				group.objects.put(batchId, { mesh, material });
+			if (!group.batches.contains(batchId))
+				group.batches.put(batchId, { mesh, material });
 			//renderingContext.setParameters(visualization.WorldId, objParameters);
 			//group.objects.get(batchId).instances.add(visualization.WorldId);
 		}

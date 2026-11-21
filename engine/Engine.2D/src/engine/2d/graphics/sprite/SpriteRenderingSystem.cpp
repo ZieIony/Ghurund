@@ -6,7 +6,6 @@
 #include "engine/2d/graphics/transform/TransformComponent2D.h"
 #include "engine/2d/graphics/transform/TransformSystem2D.h"
 #include "engine/ecs/World.h"
-#include "engine/graphics/memory/IGPUMemoryManager.h"
 #include "engine/graphics/rendering/ObjectParameters.h"
 
 namespace Ghurund::Engine::_2D {
@@ -32,20 +31,27 @@ namespace Ghurund::Engine::_2D {
                 continue;
 
             ObjectParameters objParameters;
-            sprite.update(transform, objParameters);
+			sprite.update(transform, objParameters);
 
 			sprite.cull(camera->ViewBox);
 
-            if (!sprite.IsCulled) {
-                BatchId batchId = { sprite.Mesh->id, sprite.Material->id };
-                if (!group.objects.contains(batchId))
-                    group.objects.put(batchId, { sprite.Mesh, sprite.Material });
-                renderingContext.setParameters(sprite.Id, objParameters);
-                group.objects.get(batchId).instances.add(sprite.Id);
-            }
-        }
+			if (sprite.IsCulled)
+				continue;
 
-		if (!group.objects.IsEmpty)
+			auto& object = sprite;
+			renderingContext.setParameters(object.Id, objParameters);
+			BatchId batchId = { object.Mesh->id, object.Material->id };
+			auto it = group.batches.find(batchId);
+			if (it == group.batches.end()) {
+				DrawBatch batch = { object.Mesh, object.Material };
+				batch.objectIds.add(object.Id);
+				group.batches.put(batchId, batch);
+			} else {
+				it->value.objectIds.add(object.Id);
+			}
+		}
+
+		if (!group.batches.IsEmpty)
 			renderingContext.draw(group, MaterialVariantType::UNLIT);
 	}
 }

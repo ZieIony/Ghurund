@@ -32,7 +32,7 @@ namespace Ghurund::Engine::DirectX {
         memcpy((uint8_t*)buffer->Data + sizeof(ObjectParameters) * index, &value, sizeof(ObjectParameters));
     }
 
-    void DxObjectParametersBuffer::set(CommandList& commandList, uint32_t bindSlot) {
+    void DxObjectParametersBuffer::apply(CommandList& commandList, uint32_t bindSlot) {
         CD3DX12_RANGE readRange(0, 0);
         void* gpuAddress = nullptr;
         resource->Map(0, &readRange, (void**)&gpuAddress);

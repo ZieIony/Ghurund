@@ -14,8 +14,7 @@ namespace Ghurund::UI::DirectX {
 		virtual OwnedNotNull<Feature> make() const override {
 			auto graphicsFeature = app.Features.get<DxGraphicsFeature>();
 			auto& graphics = graphicsFeature->Graphics;
-			auto& memoryManager = graphicsFeature->MemoryManager;
-			return OwnedNotNull<Feature>(ghnew DxUIFeature(app.ResourceManager, graphics, memoryManager));
+			return OwnedNotNull<Feature>(ghnew DxUIFeature(app.ResourceManager, graphics));
 		}
 	};
 }

@@ -25,16 +25,14 @@ namespace Ghurund::UI::DirectX {
     private:
         ResourceManager& resourceManager;
         DxGraphics& graphics;
-        IGPUMemoryManager& memoryManager;
         Ghurund::UI::ConstraintFactory* constraintFactory = nullptr;
         IntrusivePointer<Ghurund::UI::LayoutLoader> layoutLoader;
 
     public:
         DxUIFeature(
             ResourceManager& resourceManager,
-            DxGraphics& graphics,
-            IGPUMemoryManager& memoryManager
-        ):resourceManager(resourceManager), graphics(graphics), memoryManager(memoryManager) {}
+            DxGraphics& graphics
+        ):resourceManager(resourceManager), graphics(graphics) {}
 
         [[nodiscard]]
         virtual CoroutineTask<void> onInit() override;

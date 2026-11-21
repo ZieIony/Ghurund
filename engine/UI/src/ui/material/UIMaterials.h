@@ -11,11 +11,11 @@ namespace Ghurund::UI {
         IUIShaderProvider& shaderProvider;
         IGPUMemoryManager& memoryManager;
 
-        UIMaterial* makeWithShader(Shader* shader) const {
+        UIMaterial* makeWithShader(GraphicsShader* shader) const {
             UIMaterial* material = nullptr;
             if (shader) {
-                material = ghnew UIMaterial(memoryManager);
-                material->Shader = shader;
+                material = ghnew UIMaterial();
+                material->setShader(MaterialVariantType::UNLIT, shader);
             }
             return material;
         }

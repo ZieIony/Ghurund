@@ -25,7 +25,7 @@ namespace Ghurund::Engine::DirectX {
         buffer = nullptr;
     }
 
-	void DxConstantBuffer::set(CommandList& commandList, uint32_t bindSlot) {
+	void DxConstantBuffer::apply(CommandList& commandList, uint32_t bindSlot) {
         CD3DX12_RANGE readRange(0, 0);
         void* gpuAddress = nullptr;
         constantBufferUploadHeap->Map(0, &readRange, (void**)& gpuAddress);

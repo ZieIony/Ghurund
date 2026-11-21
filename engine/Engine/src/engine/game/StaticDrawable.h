@@ -27,7 +27,6 @@ namespace Ghurund::Engine {
 		bool visible = true;
 		XMFLOAT2 offset;
 		FloatSize size = { 1, 1 };
-		MatrixInput* worldInput;
 
 	protected:
 		float drawOrder = 0;
@@ -50,8 +49,6 @@ namespace Ghurund::Engine {
 
 		inline void setMaterial(Material* material) {
 			setPointer(this->material, material);
-			if (material)
-				worldInput = (MatrixInput*)material->getShader(MaterialVariantType::LIT)->Inputs.get(MatrixInput::INPUT_NAME_WORLD);
 		}
 
 		__declspec(property(put = setMaterial)) Material* Material;

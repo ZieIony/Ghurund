@@ -27,7 +27,7 @@ namespace Sample {
 		world->init();
 
 		auto graphicsFeature = app.Features.get<DxGraphicsFeature>();
-		spriteRenderingSystem = makeIntrusive<SpriteRenderingSystem>(*world, graphicsFeature->MemoryManager);
+		spriteRenderingSystem = makeIntrusive<SpriteRenderingSystem>(*world);
 		visualizationRenderingSystem = makeIntrusive<VisualizationRenderingSystem>(*world);
 		Systems.add(makeIntrusive<TransformSystem2D>(*world));
 		Systems.add(makeIntrusive<PhysicsSystem2D>(*world));
@@ -51,8 +51,7 @@ namespace Sample {
 			*world->Scene,
 			*Systems.get<PhysicsSystem2D>(),
 			graphicsFeature->ResourceFactory,
-			app.ResourceManager,
-			graphicsFeature->MemoryManager
+			app.ResourceManager
 		);
 
 		captain = world->Scene->spawnEntity<Captain>();
@@ -60,7 +59,6 @@ namespace Sample {
 			*world->Scene,
 			*Systems.get<PhysicsSystem2D>(),
 			app.ResourceManager,
-			graphicsFeature->MemoryManager,
 			*world
 		);
 		captain.CapsuleComponent.Position = {0, 2};

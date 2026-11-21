@@ -16,12 +16,10 @@ namespace Ghurund::Engine {
 		ValueConstant& shaderConstant;
 
 	public:
-		inline static const AString INPUT_NAME_WORLD = "gh_world";
-	
-		BaseValueInput(ValueConstant& shaderConstant):MaterialInput(true), value(ghnew int8_t[shaderConstant.Size]), shaderConstant(shaderConstant) {}
+		BaseValueInput(ValueConstant& shaderConstant):MaterialInput(true), value(ghnew int8_t[shaderConstant.size]), shaderConstant(shaderConstant) {}
 
-		BaseValueInput(const BaseValueInput& other):MaterialInput(other), value(ghnew int8_t[other.shaderConstant.Size]), shaderConstant(other.shaderConstant) {
-			memcpy(value, other.value, other.shaderConstant.Size);
+		BaseValueInput(const BaseValueInput& other):MaterialInput(other), value(ghnew int8_t[other.shaderConstant.size]), shaderConstant(other.shaderConstant) {
+			memcpy(value, other.value, other.shaderConstant.size);
 		}
 
 		BaseValueInput(BaseValueInput&& other) noexcept:
@@ -41,7 +39,7 @@ namespace Ghurund::Engine {
 
 		inline void setRawValue(const void* value) {
 			if (value) {
-				memcpy(this->value, value, shaderConstant.Size);
+				memcpy(this->value, value, shaderConstant.size);
 				isEmpty = false;
 			} else {
 				isEmpty = true;
@@ -51,11 +49,11 @@ namespace Ghurund::Engine {
 		__declspec(property(get = getRawValue, put = setRawValue)) const void* RawValue;
 
 		virtual const AString& getName() const override {
-			return shaderConstant.Name;
+			return shaderConstant.name;
 		}
 
 		virtual ConstantType getType() const override {
-			return shaderConstant.Type;
+			return shaderConstant.type;
 		}
 
 		inline const void* getDefaultValue() const {

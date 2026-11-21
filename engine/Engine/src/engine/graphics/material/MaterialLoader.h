@@ -21,7 +21,6 @@ namespace Ghurund::Engine {
 
 	private:
 		ResourceManager& resourceManager;
-		IGPUMemoryManager& memoryManager;
 		Material* defaultMaterial = nullptr;
 
 	protected:
@@ -50,11 +49,7 @@ namespace Ghurund::Engine {
 		) const override;
 
 	public:
-		MaterialLoader(
-			ResourceManager& resourceManager,
-			IGPUMemoryManager& memoryManager
-		):resourceManager(resourceManager), memoryManager(memoryManager) {
-		}
+		MaterialLoader(ResourceManager& resourceManager):resourceManager(resourceManager) {}
 
 		~MaterialLoader() {
 			if (defaultMaterial)

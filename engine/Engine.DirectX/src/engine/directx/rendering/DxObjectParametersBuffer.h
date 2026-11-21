@@ -25,6 +25,6 @@ namespace Ghurund::Engine::DirectX {
 
         void setValue(const ObjectParameters& value, size_t index);
 
-        void set(CommandList& commandList, uint32_t bindSlot);
+        void apply(CommandList& commandList, uint32_t bindSlot);
     };
 }

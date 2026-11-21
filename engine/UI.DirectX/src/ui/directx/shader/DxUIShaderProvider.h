@@ -1,7 +1,7 @@
 #pragma once
 
-#include "engine/directx/shader/DxShader.h"
 #include "ui/shader/IUIShaderProvider.h"
+#include "engine/directx/rendering/DxGraphicsShader.h"
 
 namespace Ghurund::Engine::DirectX {
     using namespace Ghurund::UI;
@@ -11,8 +11,8 @@ namespace Ghurund::Engine::DirectX {
     private:
         ResourceManager& manager;
 
-        inline DxShader* load(const WString& fileName) const {
-			return manager.load<DxShader>(ResourceManager::ENGINE_LIB / FilePath(fileName));
+        inline DxGraphicsShader* load(const WString& fileName) const {
+			return manager.load<DxGraphicsShader>(ResourceManager::ENGINE_LIB / FilePath(fileName));
         }
 
         DxUIShaderProvider& operator=(const DxUIShaderProvider& other) = delete;
@@ -20,19 +20,19 @@ namespace Ghurund::Engine::DirectX {
     public:
         DxUIShaderProvider(ResourceManager& manager):manager(manager) {}
 
-        virtual DxShader* loadInvalid() const override {
+        virtual DxGraphicsShader* loadInvalid() const override {
             return load(L"/shaders/DirectX/ui/invalid.hlsl");
         }
 
-        virtual DxShader* loadControl() const override {
+        virtual DxGraphicsShader* loadControl() const override {
             return load(L"/shaders/DirectX/ui/control.hlsl");
         }
 
-        virtual DxShader* loadText() const override {
+        virtual DxGraphicsShader* loadText() const override {
             return load(L"/shaders/DirectX/ui/text.hlsl");
         }
 
-        virtual DxShader* loadShadow() const override {
+        virtual DxGraphicsShader* loadShadow() const override {
             return load(L"/shaders/DirectX/ui/shadow.hlsl");
         }
     };

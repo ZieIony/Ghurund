@@ -35,11 +35,6 @@ namespace Ghurund::UI {
 	public:
 		UIMaterial() {}
 
-		void init(NotNull<IGPUMemoryManager> memoryManager) {
-			//uiInputs.init(Inputs);
-			//__super::init(memoryManager);
-		}
-
 		inline UIInputs& getUIInputs() {
 			return uiInputs;
 		}

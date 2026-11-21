@@ -10,7 +10,7 @@
 namespace Sample {
 	using namespace Ghurund::Engine::_2D;
 
-	CoroutineTask<void> Ground::init(Scene& scene, PhysicsSystem2D& physicsSystem, IGraphicsResourceFactory& resourceFactory, ResourceManager& resourceManager, IGPUMemoryManager& memoryManager) {
+	CoroutineTask<void> Ground::init(Scene& scene, PhysicsSystem2D& physicsSystem, IGraphicsResourceFactory& resourceFactory, ResourceManager& resourceManager) {
 		addComponent<TransformComponent2D>();
 		auto& sprite = addComponent<SpriteComponent>();
 		sprite.init(scene.makeId());

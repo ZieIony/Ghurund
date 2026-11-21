@@ -8,7 +8,6 @@ namespace Ghurund::Engine::DirectX {
 	class DxTextureBufferConstantInfo:public DxShaderConstantInfo {
 	public:
 		DxTextureBufferConstantInfo(
-			ID3D12ShaderReflectionConstantBuffer* constantBuffer,
 			D3D12_SHADER_BUFFER_DESC& bufferDesc,
 			unsigned int bindPoint,
 			D3D12_SHADER_VISIBILITY visibility

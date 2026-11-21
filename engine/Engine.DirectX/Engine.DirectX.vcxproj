@@ -111,7 +111,6 @@
     <ClInclude Include="src\engine\directx\adapter\GraphicsAdapter.h" />
     <ClInclude Include="src\engine\directx\buffer\DepthBuffer.h" />
     <ClInclude Include="src\engine\directx\buffer\DescriptorHeap.h" />
-    <ClInclude Include="src\engine\directx\buffer\DynamicBuffer.h" />
     <ClInclude Include="src\engine\directx\buffer\RenderTarget.h" />
     <ClInclude Include="src\engine\directx\compute\DxComputeCommandList.h" />
     <ClInclude Include="src\engine\directx\compute\DxComputeContext.h" />
