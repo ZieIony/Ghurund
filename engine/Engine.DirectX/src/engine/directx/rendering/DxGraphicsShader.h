@@ -73,7 +73,6 @@ namespace Ghurund::Engine::DirectX {
 		__declspec(property(get = getLayout)) const Array<ShaderInputSemanticEnum>& Layout;
 		
 		void init(
-			NotNull<IGPUMemoryManager> memoryManager,
 			const Array<ShaderInputSemanticEnum>& layout,
 			OwnedNotNull<ID3D12RootSignature, IUnknownDeleter> rootSignature,
 			OwnedNotNull<ID3D12PipelineState, IUnknownDeleter> pipelineState,

@@ -13,7 +13,7 @@ namespace Sample {
 	CoroutineTask<void> Ground::init(Scene& scene, PhysicsSystem2D& physicsSystem, IGraphicsResourceFactory& resourceFactory, ResourceManager& resourceManager) {
 		addComponent<TransformComponent2D>();
 		auto& sprite = addComponent<SpriteComponent>();
-		sprite.init(scene.makeId());
+		sprite.init(scene.makeId(), resourceFactory);
 
 		{
 			auto& groundBox = addComponent<RigidBodyComponent2D>();

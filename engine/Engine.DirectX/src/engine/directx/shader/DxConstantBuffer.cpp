@@ -8,33 +8,39 @@
 namespace Ghurund::Engine::DirectX {
     using namespace ::DirectX;
 
-    void DxConstantBuffer::init(ComPtr<ID3D12Resource> uploadHeap) {
-        uploadHeap->AddRef();
-        constantBufferUploadHeap = uploadHeap.Get();
+    void DxConstantBuffer::deinitDxContantBuffer() {
+        // constantBufferUploadHeap and resourcePointer are basically the same resource in the same memory block
+        for (auto& resource : resources)
+            resource->Release();
+        resources.clear();
+    }
 
-        buffer = ghnew Buffer(uploadHeap->GetDesc().Width);
+    void DxConstantBuffer::init(List<ComPtr<ID3D12Resource>> uploadHeaps) {
+        _ASSERTE(uploadHeaps.Size > 0);
+
+        for (auto& uploadHeap : uploadHeaps) {
+            uploadHeap->AddRef();
+            resources.add(uploadHeap.Get());
+        }
+
+        __super::init(uploadHeaps[0]->GetDesc().Width);
     }
 
     void DxConstantBuffer::deinit() {
-        // constantBufferUploadHeap and resourcePointer are basically the same resource in the same memory block
-        if (constantBufferUploadHeap) {
-            constantBufferUploadHeap->Release();
-            constantBufferUploadHeap = nullptr;
-        }
-        delete buffer;
-        buffer = nullptr;
+        deinitDxContantBuffer();
+        __super::deinit();
     }
 
-	void DxConstantBuffer::apply(CommandList& commandList, uint32_t bindSlot) {
+    void DxConstantBuffer::apply(CommandList& commandList, uint32_t bindSlot) {
         CD3DX12_RANGE readRange(0, 0);
         void* gpuAddress = nullptr;
-        constantBufferUploadHeap->Map(0, &readRange, (void**)& gpuAddress);
+        resources[frame]->Map(0, &readRange, (void**)&gpuAddress);
 
         memcpy(gpuAddress, buffer->Data, buffer->Size);
         CD3DX12_RANGE writeRange(0, buffer->Size);
-        constantBufferUploadHeap->Unmap(0, &writeRange);
+        resources[frame]->Unmap(0, &writeRange);
 
-        commandList.get()->SetGraphicsRootConstantBufferView(bindSlot, constantBufferUploadHeap->GetGPUVirtualAddress());
-        commandList.addResourceRef(constantBufferUploadHeap);
+        commandList.get()->SetGraphicsRootConstantBufferView(bindSlot, resources[frame]->GetGPUVirtualAddress());
+        commandList.addResourceRef(resources[frame]);
     }
 }

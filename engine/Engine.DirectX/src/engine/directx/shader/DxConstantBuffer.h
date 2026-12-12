@@ -1,40 +1,33 @@
 #pragma once
 
-#include "core/Buffer.h"
 #include "engine/directx/CommandList.h"
 #include "engine/graphics/shader/ConstantBuffer.h"
 
 namespace Ghurund::Engine::DirectX {
     class DxConstantBuffer:public ConstantBuffer {
     private:
-        ID3D12Resource *constantBufferUploadHeap = nullptr; // this is the memory on the gpu where our constant buffer will be placed.
-        Buffer *buffer = nullptr;
+        List<ID3D12Resource*> resources; // this is the memory on the gpu where our constant buffer will be placed.
+        uint8_t frame = 0;
 
         DxConstantBuffer(const DxConstantBuffer& other) = delete;
 
-    protected:
-        ~DxConstantBuffer() {
-            deinit();
-        }
+        void deinitDxContantBuffer();
 
     public:
         DxConstantBuffer() {}
 
-        void init(ComPtr<ID3D12Resource> uploadHeap);
-
-		void deinit();
-
-        virtual size_t getSize() const override {
-            return buffer->Size;
+        ~DxConstantBuffer() {
+            deinitDxContantBuffer();
         }
 
-		virtual void setValue(const void* value, size_t size, size_t offset) override {
-#ifdef _DEBUG
-            _ASSERTE(offset + size <= Size);
-#endif
-			memcpy((uint8_t*)buffer->Data + offset, value, size);
-		}
+        void init(List<ComPtr<ID3D12Resource>> uploadHeaps);
+
+        void deinit();
 
         void apply(CommandList& commandList, uint32_t bindSlot);
+
+        inline void finishFrame() {
+            frame = (frame + 1) % resources.Size;
+        }
     };
 }

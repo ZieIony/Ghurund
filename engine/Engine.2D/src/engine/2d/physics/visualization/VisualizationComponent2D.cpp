@@ -34,5 +34,10 @@ namespace Ghurund::Engine::_2D {
 		XMStoreFloat4x4(&world, w);
 		worldTransformation = world;
 		extents = { rigidBody.Size.Width / 2, rigidBody.Size.Height / 2 };
+
+		auto shaderColor = color.toFloat4();
+		material->setValue("color", &shaderColor);
+		XMFLOAT2 shaderExtents = { extents.x * 100, extents.y * 100 };
+		material->setValue("extents", &shaderExtents);
 	}
 }

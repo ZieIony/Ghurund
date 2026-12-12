@@ -82,8 +82,8 @@ namespace Ghurund::UI {
 
 		ThemedValueProperty<MaterialKey, UIMaterial> material;
 		IntrusivePointer<Mesh> mesh;
-		FloatInput* alphaInput = nullptr;
-		FloatInput *enabledInput = nullptr, * focusedInput = nullptr;
+		ValueInput* alphaInput = nullptr;
+		ValueInput *enabledInput = nullptr, * focusedInput = nullptr;
 
 		bool needsLayout = true;
 
@@ -176,8 +176,8 @@ namespace Ghurund::UI {
 			if (this->enabled == enabled)
 				return;
 			this->enabled = enabled;
-			if (enabledInput)
-				enabledInput->Value = enabled ? 1.0f : 0.0f;
+			//if (enabledInput)
+				//enabledInput->Value = enabled ? 1.0f : 0.0f;
 			if (!enabled && Focused)
 				clearFocus();
 			isEnabledProperty.propertyChanged(&enabled);	// not always a different value

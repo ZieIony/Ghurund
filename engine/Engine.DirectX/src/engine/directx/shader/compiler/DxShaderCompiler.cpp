@@ -274,7 +274,6 @@ namespace Ghurund::Engine::DirectX {
 		auto rootSignature = makeRootSignature(constantBuffers, textures, srvs, uavs, samplers);
 		auto pipelineState = makeGraphicsPipelineState(programs, inputLayout, &rootSignature);
 		shader.init(
-			memoryManager,
 			layout,
 			std::move(rootSignature),
 			std::move(pipelineState),

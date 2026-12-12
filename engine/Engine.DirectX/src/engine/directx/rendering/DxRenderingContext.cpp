@@ -1,19 +1,18 @@
 #include "ghedxpch.h"
 #include "DxRenderingContext.h"
 
-#include "engine/directx/mesh/DxMesh.h"
 #include "DxGraphicsShader.h"
-#include <engine/directx/shader/DxConstantBuffer.h>
 #include "DxObjectParametersBuffer.h"
+
+#include "engine/directx/material/DxMaterial.h"
+#include "engine/directx/mesh/DxMesh.h"
 
 namespace Ghurund::Engine::DirectX {
 	void DxRenderingContext::onInit() {
 		swapChain = ghnew Ghurund::Engine::DirectX::SwapChain();
 		swapChain->init(graphics, window.Handle, window.Size, FRAME_COUNT);
-		for (auto& item : globalParameters)
-			item = memoryManager.makeConstantBuffer(sizeof(GlobalParameters));
-		for (auto& item : objectParameters)
-			item = (DxObjectParametersBuffer*)memoryManager.makeParametersBuffer(100);
+		globalParameters = memoryManager.makeConstantBuffer(sizeof(GlobalParameters), FRAME_COUNT + 1);
+		objectParameters = (DxObjectParametersBuffer*)memoryManager.makeParametersBuffer(100, FRAME_COUNT + 1);
 	}
 
 	void DxRenderingContext::onDeinit() {
@@ -44,7 +43,7 @@ namespace Ghurund::Engine::DirectX {
 	}
 
 	void DxRenderingContext::setParameters(uint32_t id, const ObjectParameters& parameters) {
-		objectParameters[currentFrame]->setValue(parameters, id);
+		objectParameters->setValue(parameters, id);
 	}
 
 	void DxRenderingContext::draw(RenderGroup& renderGroup, MaterialVariantType variantType) {
@@ -52,19 +51,22 @@ namespace Ghurund::Engine::DirectX {
 		if (renderGroup.Camera) {
 			GlobalParameters p;
 			renderGroup.Camera->apply(p);
-			globalParameters[currentFrame]->setValue(&p, sizeof(GlobalParameters), 0);
+			globalParameters->setValue(&p, sizeof(GlobalParameters), 0);
 		}
 
 		for (auto& batch : renderGroup.batches) {
 			stats.materialChanges++;
-			auto materialVariant = batch.value.material->getShader(variantType);
-			materialVariant->applyInputs();
+			auto materialVariant = batch.value.material->Shaders.get((int)variantType).get();
 			auto shader = (DxGraphicsShader*)materialVariant;
-			bool shaderChanged = shader->apply(*commandList, *globalParameters[currentFrame], *objectParameters[currentFrame]);
+			bool shaderChanged = shader->apply(*commandList, *globalParameters, *objectParameters);
+			((DxMaterial*)batch.value.material)->apply(*commandList, variantType);
 			stats.objectsRendered += batch.value.objectIds.Size;
 			auto mesh = (DxMesh*)batch.value.mesh;
 			mesh->draw(*commandList, shader->Layout, batch.value.objectIds);
 			stats.modelsRendered++;	// this mesh could have been rendered earlier with another material already
 		}
+
+		globalParameters->finishFrame();
+		objectParameters->finishFrame();
 	}
 }

@@ -123,6 +123,7 @@
     <ClCompile Include="src\test\net\MessageTest.cpp" />
     <ClCompile Include="src\test\opengl\shader\OglShaderCompilerTest.cpp" />
     <ClCompile Include="src\test\opengl\shader\OglShaderLoaderTest.cpp" />
+    <ClCompile Include="src\test\parameter\ParameterTest.cpp" />
     <ClCompile Include="src\utepch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>

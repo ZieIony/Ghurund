@@ -1,10 +1,11 @@
 #pragma once
 
+#include "core/Color.h"
 #include "core/Colors.h"
 #include "core/math/Matrix.h"
-#include "engine/graphics/mesh/Mesh.h"
-#include "engine/graphics/material/Material.h"
 #include "engine/2d/physics/RigidBodyComponent2D.h"
+#include "engine/graphics/material/Material.h"
+#include "engine/graphics/mesh/Mesh.h"
 
 namespace Ghurund::Engine::_2D {
 	class VisualizationComponent2D {

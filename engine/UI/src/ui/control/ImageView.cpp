@@ -22,10 +22,11 @@ namespace Ghurund::UI {
     void ImageView::onMaterialChanged() {
         __super::onMaterialChanged();
         if (material != nullptr) {
-            imageInput = (TextureInput*)material->getShader(MaterialVariantType::UNLIT)->Inputs.get("image");
-            imageInput->Value = image.get().get();
-            tintInput = (Float4Input*)material->getShader(MaterialVariantType::UNLIT)->Inputs.get("tint");
-            tintInput->Value = tint.get().toFloat4();
+            imageInput = (TextureInput*)material->getTextureInput("image");
+            imageInput->Texture = image.get().get();
+            tintInput = material->getValueInput("tint");
+            auto v = tint.get().toFloat4();
+            tintInput->Value = &v;
         } else {
             imageInput = nullptr;
             tintInput = nullptr;
@@ -38,7 +39,7 @@ namespace Ghurund::UI {
         if (theme) {
             image.resolve(*theme);
             if (imageInput)
-                imageInput->Value = image.get().get();
+                imageInput->Texture = image.get().get();
         }
     }
 }

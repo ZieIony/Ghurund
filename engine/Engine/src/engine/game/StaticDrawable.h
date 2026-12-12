@@ -1,11 +1,9 @@
 #pragma once
 
-#include "core/object/AsyncInitializable.h"
 #include "core/math/Size.h"
 #include "engine/graphics/material/Material.h"
 #include "engine/graphics/mesh/Mesh.h"
 #include "engine/graphics/rendering/RenderGroup.h"
-#include "engine/graphics/material/ValueInput.h"
 
 namespace Ghurund::Engine {
 	using namespace Ghurund::Core;

@@ -28,6 +28,7 @@ namespace Ghurund::Engine::DirectX {
         class DxGraphicsCommandList* commandList = nullptr;
         class DxShaderCompiler* shaderCompiler = nullptr;
         class DxRenderer* renderer = nullptr;
+        class DxGPUMemoryManager* memoryManager = nullptr;
 
         void uninitGraphicsFeature();
 
@@ -56,5 +57,11 @@ namespace Ghurund::Engine::DirectX {
         }
 
         __declspec(property(get = getRenderer)) DxRenderer& Renderer;
+
+        inline DxGPUMemoryManager& getMemoryManager() {
+            return *memoryManager;
+        }
+
+        __declspec(property(get = getMemoryManager)) DxGPUMemoryManager& MemoryManager;
     };
 }

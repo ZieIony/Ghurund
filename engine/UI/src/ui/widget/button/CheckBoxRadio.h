@@ -24,8 +24,8 @@ namespace Ghurund::UI {
 		bool checked = false;
 		InteractionHandler interactionHandler = *this;
 		IntrusivePointer<ImageView> iconView;
-		FloatInput* checkedParameter = nullptr;
-		FloatInput* checkedParameter2 = nullptr;
+		ValueInput* checkedParameter = nullptr;
+		ValueInput* checkedParameter2 = nullptr;
 
 		virtual void onLayoutChanged() override;
 

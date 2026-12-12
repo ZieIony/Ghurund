@@ -12,9 +12,9 @@ namespace Ghurund::UI {
 			return UIMaterial::TYPE;
 		}
 
-		virtual CoroutineTask<void> onLoadParameter(Material& material, const DirectoryPath& workingDir, MaterialInput& input, const AString& value) override;
+		//CoroutineTask<void> onLoadParameter(Material& material, const DirectoryPath& workingDir, MaterialInput& input, const AString& value);
 
 	public:
-		UIMaterialLoader(ResourceManager& resourceManager):MaterialLoader(resourceManager) {}
+		UIMaterialLoader(ResourceManager& resourceManager, IGraphicsResourceFactory& resourceFactory):MaterialLoader(resourceManager, resourceFactory) {}
 	};
 }

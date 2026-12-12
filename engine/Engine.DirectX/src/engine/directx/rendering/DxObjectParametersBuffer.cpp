@@ -8,19 +8,22 @@
 namespace Ghurund::Engine::DirectX {
     using namespace ::DirectX;
 
-    void DxObjectParametersBuffer::init(ComPtr<ID3D12Resource> uploadHeap) {
-        uploadHeap->AddRef();
-        resource = uploadHeap.Get();
+    void DxObjectParametersBuffer::init(List<ComPtr<ID3D12Resource>> uploadHeaps) {
+        _ASSERTE(uploadHeaps.Size > 0);
 
-        buffer = ghnew Buffer(uploadHeap->GetDesc().Width);
+        for (auto& uploadHeap : uploadHeaps) {
+            uploadHeap->AddRef();
+            resources.add(uploadHeap.Get());
+        }
+
+        buffer = ghnew Buffer(resources[0]->GetDesc().Width);
     }
 
     void DxObjectParametersBuffer::deinit() {
         // resource and resourcePointer are basically the same resource in the same memory block
-        if (resource) {
+        for (auto& resource : resources)
             resource->Release();
-            resource = nullptr;
-        }
+        resources.clear();
         delete buffer;
         buffer = nullptr;
     }
@@ -35,13 +38,13 @@ namespace Ghurund::Engine::DirectX {
     void DxObjectParametersBuffer::apply(CommandList& commandList, uint32_t bindSlot) {
         CD3DX12_RANGE readRange(0, 0);
         void* gpuAddress = nullptr;
-        resource->Map(0, &readRange, (void**)&gpuAddress);
+        resources[frame]->Map(0, &readRange, (void**)&gpuAddress);
 
         memcpy(gpuAddress, buffer->Data, buffer->Size);
         CD3DX12_RANGE writeRange(0, buffer->Size);
-        resource->Unmap(0, &writeRange);
+        resources[frame]->Unmap(0, &writeRange);
 
-        commandList.get()->SetGraphicsRootShaderResourceView(bindSlot, resource->GetGPUVirtualAddress());
-        commandList.addResourceRef(resource);
+        commandList.get()->SetGraphicsRootShaderResourceView(bindSlot, resources[frame]->GetGPUVirtualAddress());
+        commandList.addResourceRef(resources[frame]);
     }
 }

@@ -120,17 +120,22 @@ namespace Ghurund::Engine::DirectX {
 		return resource;
 	}
 
-	DxConstantBuffer* DxGPUMemoryManager::makeConstantBuffer(size_t size) {
-		auto uploadHeap = makeUploadResource(align<size_t>(size, 256), uploadCommandList, D3D12_RESOURCE_STATE_ALL_SHADER_RESOURCE);
-        auto cb = ghnew DxConstantBuffer();
-        cb->init(uploadHeap);
-        return cb;
+	DxConstantBuffer* DxGPUMemoryManager::makeConstantBuffer(InRange<size_t, 1> size, InRange<uint8_t, 1, 3> frames) {
+		List<ComPtr<ID3D12Resource>> heaps;
+		for (uint8_t i = 0; i < frames; i++)
+			heaps.add(makeUploadResource(align<size_t>(size, 256), uploadCommandList, D3D12_RESOURCE_STATE_ALL_SHADER_RESOURCE));
+		auto cb = ghnew DxConstantBuffer();
+		cb->init(heaps);
+		return cb;
 	}
 
-	DxObjectParametersBuffer* DxGPUMemoryManager::makeParametersBuffer(size_t itemCount) {
-		auto uploadHeap = makeUploadResource(align<size_t>(sizeof(ObjectParameters)*itemCount, 256), uploadCommandList, D3D12_RESOURCE_STATE_ALL_SHADER_RESOURCE);
+	DxObjectParametersBuffer* DxGPUMemoryManager::makeParametersBuffer(InRange<size_t, 1> itemCount, InRange<uint8_t, 1, 3> frames) {
+		List<ComPtr<ID3D12Resource>> heaps;
+		size_t size = align<size_t>(sizeof(ObjectParameters) * itemCount, 256);
+		for (uint8_t i = 0; i < frames; i++)
+			heaps.add(makeUploadResource(size, uploadCommandList, D3D12_RESOURCE_STATE_ALL_SHADER_RESOURCE));
 		auto cb = ghnew DxObjectParametersBuffer();
-		cb->init(uploadHeap);
+		cb->init(heaps);
 		return cb;
 	}
 

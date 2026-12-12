@@ -20,7 +20,13 @@ namespace Sample {
 
 		Captain(entt::registry& registry, entt::entity id):Entity(registry, id) {}
 
-		CoroutineTask<void> init(Scene& scene, PhysicsSystem2D& physicsSystem, ResourceManager& resourceManager, World2D& world);
+		CoroutineTask<void> init(
+			Scene& scene,
+			PhysicsSystem2D& physicsSystem,
+			IGraphicsResourceFactory& resourceFactory,
+			ResourceManager& resourceManager,
+			World2D& world
+		);
 
 		inline TransformComponent2D& getTransform() {
 			return getComponent<TransformComponent2D>();

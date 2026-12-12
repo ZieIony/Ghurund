@@ -101,7 +101,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="src\Common.h" />
-    <ClInclude Include="src\core\resource\ResourceState.h" />
+    <ClInclude Include="src\core\InRange.h" />
     <ClInclude Include="src\Ghurund.Core.h" />
     <ClInclude Include="src\core\BindableObservable.h" />
     <ClInclude Include="src\core\Buffer.h" />
@@ -281,6 +281,7 @@
     <ClInclude Include="src\core\resource\ResourceCollection.h" />
     <ClInclude Include="src\core\resource\ResourceFormat.h" />
     <ClInclude Include="src\core\resource\ResourceManager.h" />
+    <ClInclude Include="src\core\resource\ResourceState.h" />
     <ClInclude Include="src\core\resource\SaveOptions.h" />
     <ClInclude Include="src\core\state\MachineState.h" />
     <ClInclude Include="src\core\state\StateMachine.h" />
@@ -321,7 +322,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\core\Color.cpp" />
-    <ClCompile Include="src\core\math\Vector.cpp" />
     <ClCompile Include="src\core\StackTrace.cpp" />
     <ClCompile Include="src\core\SystemInfo.cpp" />
     <ClCompile Include="src\core\allocation\CircularBufferStrategy.cpp" />
@@ -352,6 +352,7 @@
     <ClCompile Include="src\core\logging\LogType.cpp" />
     <ClCompile Include="src\core\logging\Logger.cpp" />
     <ClCompile Include="src\core\logging\StandardConsoleLogOutput.cpp" />
+    <ClCompile Include="src\core\math\Vector.cpp" />
     <ClCompile Include="src\core\object\NamedObject.cpp" />
     <ClCompile Include="src\core\object\Object.cpp" />
     <ClCompile Include="src\core\object\RefCountedObject.cpp" />

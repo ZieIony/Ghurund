@@ -108,7 +108,6 @@
     <ClInclude Include="src\engine\2d\graphics\camera\CameraComponent2D.h" />
     <ClInclude Include="src\engine\2d\graphics\camera\CameraSystem2D.h" />
     <ClInclude Include="src\engine\2d\graphics\sprite\SpriteComponent.h" />
-    <ClInclude Include="src\engine\2d\graphics\sprite\SpriteInputs.h" />
     <ClInclude Include="src\engine\2d\graphics\sprite\SpriteRenderingSystem.h" />
     <ClInclude Include="src\engine\2d\graphics\sprite\animation\SpriteAnimation.h" />
     <ClInclude Include="src\engine\2d\graphics\sprite\animation\SpriteAnimationComponent.h" />
@@ -128,7 +127,6 @@
     <ClInclude Include="src\engine\2d\physics\PhysicsSystem2D.h" />
     <ClInclude Include="src\engine\2d\physics\RigidBodyComponent2D.h" />
     <ClInclude Include="src\engine\2d\physics\visualization\VisualizationComponent2D.h" />
-    <ClInclude Include="src\engine\2d\physics\visualization\VisualizationInputs.h" />
     <ClInclude Include="src\engine\2d\physics\visualization\VisualizatonRenderingSystem.h" />
     <ClInclude Include="src\ghe2dpch.h" />
   </ItemGroup>
@@ -138,6 +136,7 @@
     <ClCompile Include="src\engine\2d\audio\AudioSystem2D.cpp" />
     <ClCompile Include="src\engine\2d\graphics\camera\Camera2D.cpp" />
     <ClCompile Include="src\engine\2d\graphics\camera\CameraSystem2D.cpp" />
+    <ClCompile Include="src\engine\2d\graphics\sprite\SpriteComponent.cpp" />
     <ClCompile Include="src\engine\2d\graphics\sprite\SpriteRenderingSystem.cpp" />
     <ClCompile Include="src\engine\2d\graphics\sprite\animation\SpriteAnimation.cpp" />
     <ClCompile Include="src\engine\2d\graphics\sprite\animation\SpriteAnimationSet.cpp" />

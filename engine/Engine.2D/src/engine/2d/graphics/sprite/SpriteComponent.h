@@ -1,15 +1,13 @@
 #pragma once
 
-#include "SpriteInputs.h"
-
 #include "core/Colors.h"
 #include "core/math/Size.h"
+#include "engine/2d/graphics/transform/TransformComponent2D.h"
+#include "engine/2d/Graphics2DFeature.h"
 #include "engine/graphics/material/Material.h"
 #include "engine/graphics/mesh/Mesh.h"
-#include "engine/graphics/texture/ITexture.h"
-#include "engine/2d/graphics/transform/TransformComponent2D.h"
 #include "engine/graphics/rendering/ObjectParameters.h"
-#include "engine/2d/Graphics2DFeature.h"
+#include "engine/graphics/texture/ITexture.h"
 
 #include <DirectXCollision.h>
 
@@ -24,9 +22,12 @@ namespace Ghurund::Engine::_2D {
 
 		uint32_t id;
 		Mesh* mesh = nullptr;
-		Material* material = nullptr;
 
-		SpriteInputs inputs;
+		Material* material = nullptr;
+		TextureInput* colorTextureInput;
+		ValueInput* tintInput;
+		ValueInput* alphaInput;
+
 		ITexture* colorTexture = nullptr;
 		Color tint = Colors::WHITE;
 		float alpha = 1.0f;
@@ -34,18 +35,19 @@ namespace Ghurund::Engine::_2D {
 	public:
 		XMFLOAT2 offset = { 0, 0 };
 		FloatSize size = { 1, 1 };
-
-	public:
 		bool selectable = true, visible = true, cullingEnabled = true;
 
 		~SpriteComponent() {
 			deinit();
 		}
 
-		inline void init(uint32_t id) {
+		inline void init(uint32_t id, IGraphicsResourceFactory& resourceFactory) {
 			this->id = id;
 			Mesh = Graphics2DFeature::MESH_SPRITE;
-			Material = Graphics2DFeature::MATERIAL_SPRITE;
+			auto m = (Ghurund::Engine::Material*)Graphics2DFeature::MATERIAL_SPRITE->clone();
+			m->init(resourceFactory, 3);
+			Material = m;
+			m->release();
 		}
 
 		inline void deinit() {
@@ -74,15 +76,7 @@ namespace Ghurund::Engine::_2D {
 			return material;
 		}
 
-		inline void setMaterial(Material* material) {
-			setPointer(this->material, material);
-			if (material) {
-				inputs.init(material->getShader(MaterialVariantType::UNLIT)->Inputs);
-				inputs.ColorTexture = colorTexture;
-				inputs.Tint = tint;
-				inputs.Alpha = alpha;
-			}
-		}
+		void setMaterial(Material* material);
 
 		__declspec(property(get = getMaterial, put = setMaterial)) Material* Material;
 
@@ -92,8 +86,8 @@ namespace Ghurund::Engine::_2D {
 
 		inline void setColorTexture(ITexture* colorTexture) {
 			setPointer(this->colorTexture, colorTexture);
-			if (material)
-				inputs.ColorTexture = colorTexture;
+			if (colorTextureInput)
+				colorTextureInput->setTexture(colorTexture);
 		}
 
 		__declspec(property(get = getColorTexture, put = setColorTexture)) ITexture* ColorTexture;
@@ -104,8 +98,9 @@ namespace Ghurund::Engine::_2D {
 
 		inline void setTint(const Color& color) {
 			this->tint = color;
-			if (material)
-				inputs.Tint = tint;
+			auto shaderTint = tint.toFloat3();
+			if (tintInput)
+				tintInput->Value = &shaderTint;
 		}
 
 		__declspec(property(get = getTint, put = setTint)) const Color& Tint;
@@ -116,8 +111,8 @@ namespace Ghurund::Engine::_2D {
 
 		inline void setAlpha(float alpha) {
 			this->alpha = alpha;
-			if (material)
-				inputs.Alpha = alpha;
+			if (alphaInput)
+				alphaInput->Value = &alpha;
 		}
 
 		__declspec(property(get = getAlpha, put = setAlpha)) float Alpha;
@@ -132,23 +127,7 @@ namespace Ghurund::Engine::_2D {
 
 		__declspec(property(get = getIsCulled)) bool IsCulled;
 
-		inline void update(const TransformComponent2D& transform, ObjectParameters& parameters) {
-			auto w = XMMatrixTranslation(offset.x, offset.y, 0) *
-				XMMatrixScaling(size.Width, size.Height, 1) *
-				XMLoadFloat4x4(&transform.WorldTransformation);
-			XMFLOAT4X4 world;
-			XMStoreFloat4x4(&world, XMMatrixTranspose(w));
-
-			parameters.world = world;
-
-			auto bw = XMMatrixTranslation(offset.x, offset.y, 0) *
-				XMMatrixScaling(abs(size.Width), abs(size.Height), 1) *
-				XMLoadFloat4x4(&transform.WorldTransformation);
-			XMFLOAT4X4 boxWorld;
-			XMStoreFloat4x4(&boxWorld, XMMatrixTranspose(bw));
-			BoundingOrientedBox::CreateFromBoundingBox(transformedBoundingBox, boundingBox);
-			transformedBoundingBox.Transform(transformedBoundingBox, bw);
-		}
+		void update(const TransformComponent2D& transform, ObjectParameters& parameters);
 
 		inline void cull(const BoundingOrientedBox& viewBox) {
 			culled = cullingEnabled && viewBox.Contains(transformedBoundingBox) == ContainmentType::DISJOINT;

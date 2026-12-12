@@ -7,15 +7,16 @@
 #include "engine/directx/CommandList.h"
 #include "engine/graphics/shader/ConstantCollection.h"
 #include "engine/directx/rendering/DxObjectParametersBuffer.h"
+#include "engine/directx/memory/DxGPUMemoryManager.h"
 
 namespace Ghurund::Engine::DirectX {
     class DxConstantCollection:public ConstantCollection {
     private:
-        static inline const uint32_t INVALID_SLOT = std::numeric_limits<uint32_t>::max();
-
         uint32_t globalParametersSlot = INVALID_SLOT, objectParametersSlot = INVALID_SLOT;
 
     public:
+        static inline const uint32_t INVALID_SLOT = std::numeric_limits<uint32_t>::max();
+
         DxConstantCollection() {}
 
         void init(
@@ -25,12 +26,16 @@ namespace Ghurund::Engine::DirectX {
             const List<DxTextureConstantInfo*>& uavConstantInfos
         );
 
-		void apply(
-            CommandList& commandList, 
-            DxConstantBuffer& globalParameters,
-            DxObjectParametersBuffer& objectParameters
-        );
+        inline uint32_t getGlobalParametersSlot() const {
+            return globalParametersSlot;
+        }
 
-        void apply(CommandList& commandList);
+        __declspec(property(get = getGlobalParametersSlot)) uint32_t GlobalParametersSlot;
+
+        inline uint32_t getObjectParametersSlot() const {
+            return objectParametersSlot;
+        }
+
+        __declspec(property(get = getObjectParametersSlot)) uint32_t ObjectParametersSlot;
     };
 }

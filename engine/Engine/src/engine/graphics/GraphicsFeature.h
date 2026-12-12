@@ -24,7 +24,6 @@ namespace Ghurund::Engine {
 
     protected:
         class IGraphicsResourceFactory* resourceFactory = nullptr;
-        class IGPUMemoryManager* memoryManager = nullptr;
   
         [[nodiscard]]
         virtual CoroutineTask<void> onInit() override;
@@ -46,11 +45,5 @@ namespace Ghurund::Engine {
         }
 
         __declspec(property(get = getResourceFactory)) IGraphicsResourceFactory& ResourceFactory;
-
-        inline IGPUMemoryManager& getMemoryManager() {
-            return *memoryManager;
-        }
-
-        __declspec(property(get = getMemoryManager)) IGPUMemoryManager& MemoryManager;
     };
 }

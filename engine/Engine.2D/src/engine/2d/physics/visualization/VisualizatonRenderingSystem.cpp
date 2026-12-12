@@ -2,7 +2,6 @@
 #include "VisualizatonRenderingSystem.h"
 
 #include "VisualizationComponent2D.h"
-#include "VisualizationInputs.h"
 
 #include "engine/2d/graphics/camera/CameraSystem2D.h"
 #include "engine/2d/graphics/transform/TransformComponent2D.h"
@@ -42,12 +41,6 @@ namespace Ghurund::Engine::_2D {
             ObjectParameters objParameters;
             auto w = XMLoadFloat4x4(&visualization.worldTransformation) * XMLoadFloat4x4(&transform.WorldTransformation);
             XMStoreFloat4x4(&objParameters.world, XMMatrixTranspose(w));
-
-            // TODO: initialize inputs once
-            VisualizationInputs inputs;
-            inputs.init(visualization.Material->getShader(MaterialVariantType::UNLIT)->Inputs);
-            inputs.Color = visualization.color;
-            inputs.Extents = { visualization.extents.x * 100, visualization.extents.y * 100 };
 
             bool culled = false;
 

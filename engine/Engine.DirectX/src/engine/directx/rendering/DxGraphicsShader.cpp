@@ -16,7 +16,6 @@ namespace Ghurund::Engine::DirectX {
 	}
 
 	void DxGraphicsShader::init(
-		NotNull<IGPUMemoryManager> memoryManager,
 		const Array<ShaderInputSemanticEnum>& layout,
 		OwnedNotNull<ID3D12RootSignature, IUnknownDeleter> rootSignature,
 		OwnedNotNull<ID3D12PipelineState, IUnknownDeleter> pipelineState,
@@ -42,8 +41,6 @@ namespace Ghurund::Engine::DirectX {
 		for (auto& source : sources)
 			dataSize.system += source->getDataSize();
 
-		__super::init(memoryManager);
-
 		State = ResourceState::INITIALIZED;
 	}
 
@@ -55,7 +52,11 @@ namespace Ghurund::Engine::DirectX {
 		bool rsChanged = commandList.setRootSignature(rootSignature);
 		bool psChanged = commandList.setPipelineState(pipelineState);
 
-		((DxConstantCollection*)constants)->apply(commandList, globalParameters, objectParameters);
+		auto dxConstants = ((DxConstantCollection*)constants);
+		if (dxConstants->GlobalParametersSlot != DxConstantCollection::INVALID_SLOT)
+			globalParameters.apply(commandList, dxConstants->GlobalParametersSlot);
+		if (dxConstants->ObjectParametersSlot != DxConstantCollection::INVALID_SLOT)
+			objectParameters.apply(commandList, dxConstants->ObjectParametersSlot);
 
 		return rsChanged || psChanged;
 	}

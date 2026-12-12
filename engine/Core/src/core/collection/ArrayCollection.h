@@ -120,6 +120,30 @@ namespace Ghurund::Core {
 			return ConstReverseArrayIterator<Value>(v - 1);
 		}
 
+		inline Value& getFirst() {
+			return v[0];
+		}
+
+		__declspec(property(get = getFirst)) Value& First;
+
+		inline const Value& getFirst() const {
+			return v[0];
+		}
+
+		__declspec(property(get = getFirst)) const Value& First;
+
+		inline Value& getLast() {
+			return v[size - 1];
+		}
+
+		__declspec(property(get = getLast)) Value& Last;
+
+		inline const Value& getLast() const {
+			return v[size - 1];
+		}
+
+		__declspec(property(get = getLast)) const Value& Last;
+
 		inline bool contains(const Value& item) const {
 			for (size_t i = 0; i < size; i++)
 				if (v[i] == item)

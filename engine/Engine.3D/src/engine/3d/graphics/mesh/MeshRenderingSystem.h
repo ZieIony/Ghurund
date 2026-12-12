@@ -2,6 +2,7 @@
 
 #include "engine/ecs/System.h"
 #include "engine/graphics/Camera.h"
+#include "engine/graphics/material/MaterialVariantType.h"
 
 namespace Ghurund::Engine::_3D {
     class MeshRenderingSystem:public System {

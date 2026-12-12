@@ -1,31 +1,12 @@
 #pragma once
 
-#include "engine/graphics/texture/ITexture.h"
+#include "core/string/String.h"
+
+#include <cstdint>
 
 namespace Ghurund::Engine {
-	class TextureConstant {
-	private:
-		const ITexture* value = nullptr;
-
-	public:
+	struct TextureConstant {
 		const AString name;
 		const uint32_t bindSlot;
-
-		TextureConstant(const AString& name, uint32_t bindSlot):name(name), bindSlot(bindSlot) {}
-
-		~TextureConstant() {
-			if (value)
-				value->release();
-		}
-
-		inline const ITexture* getValue() {
-			return value;
-		}
-
-		inline void setValue(const ITexture* value) {
-			setPointer(this->value, value);
-		}
-
-		__declspec(property(get = getValue, put = setValue)) const ITexture* Value;
 	};
 }

@@ -98,10 +98,6 @@
     </Lib>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="src\engine\graphics\shader\ShaderInputSemantic.h" />
-    <ClInclude Include="src\engine\graphics\rendering\GlobalParameters.h" />
-    <ClInclude Include="src\engine\graphics\rendering\IdBuffer.h" />
-    <ClInclude Include="src\engine\graphics\rendering\ObjectParameters.h" />
     <ClInclude Include="src\Ghurund.Engine.h" />
     <ClInclude Include="src\engine\EngineFeature.h" />
     <ClInclude Include="src\engine\EngineFeatureFactory.h" />
@@ -166,15 +162,13 @@
     <ClInclude Include="src\engine\graphics\LightSystem.h" />
     <ClInclude Include="src\engine\graphics\compute\ComputeShader.h" />
     <ClInclude Include="src\engine\graphics\cubemap\ICubeMap.h" />
-    <ClInclude Include="src\engine\graphics\material\CubeMapInput.h" />
+    <ClInclude Include="src\engine\graphics\material\GraphicsShaderCollection.h" />
     <ClInclude Include="src\engine\graphics\material\Material.h" />
-    <ClInclude Include="src\engine\graphics\material\MaterialInput.h" />
-    <ClInclude Include="src\engine\graphics\material\MaterialInputCollection.h" />
     <ClInclude Include="src\engine\graphics\material\MaterialLoader.h" />
     <ClInclude Include="src\engine\graphics\material\MaterialVariantType.h" />
-    <ClInclude Include="src\engine\graphics\material\TextureInput.h" />
-    <ClInclude Include="src\engine\graphics\material\ValueInput.h" />
-    <ClInclude Include="src\engine\graphics\memory\IGPUMemoryManager.h" />
+    <ClInclude Include="src\engine\graphics\material\inputs\CubeMapInput.h" />
+    <ClInclude Include="src\engine\graphics\material\inputs\TextureInput.h" />
+    <ClInclude Include="src\engine\graphics\material\inputs\ValueInput.h" />
     <ClInclude Include="src\engine\graphics\mesh\ConeMeshData.h" />
     <ClInclude Include="src\engine\graphics\mesh\CubeMeshData.h" />
     <ClInclude Include="src\engine\graphics\mesh\Mesh.h" />
@@ -187,7 +181,10 @@
     <ClInclude Include="src\engine\graphics\mesh\SpriteMeshData.h" />
     <ClInclude Include="src\engine\graphics\mesh\VertexStream.h" />
     <ClInclude Include="src\engine\graphics\rendering\DrawPacket.h" />
+    <ClInclude Include="src\engine\graphics\rendering\GlobalParameters.h" />
     <ClInclude Include="src\engine\graphics\rendering\GraphicsShader.h" />
+    <ClInclude Include="src\engine\graphics\rendering\IdBuffer.h" />
+    <ClInclude Include="src\engine\graphics\rendering\ObjectParameters.h" />
     <ClInclude Include="src\engine\graphics\rendering\RenderGroup.h" />
     <ClInclude Include="src\engine\graphics\rendering\RenderableComponent.h" />
     <ClInclude Include="src\engine\graphics\rendering\Renderer.h" />
@@ -199,6 +196,7 @@
     <ClInclude Include="src\engine\graphics\shader\ConstantType.h" />
     <ClInclude Include="src\engine\graphics\shader\CubeMapConstant.h" />
     <ClInclude Include="src\engine\graphics\shader\Shader.h" />
+    <ClInclude Include="src\engine\graphics\shader\ShaderInputSemantic.h" />
     <ClInclude Include="src\engine\graphics\shader\ShaderSettings.h" />
     <ClInclude Include="src\engine\graphics\shader\ShaderSource.h" />
     <ClInclude Include="src\engine\graphics\shader\TextureConstant.h" />

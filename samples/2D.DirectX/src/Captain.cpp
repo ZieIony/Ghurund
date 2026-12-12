@@ -15,7 +15,7 @@
 #include "engine/animation/AnimatorState.h"
 
 namespace Sample {
-	CoroutineTask<void> Captain::init(Scene& scene, PhysicsSystem2D& physicsSystem, ResourceManager& resourceManager, World2D& world) {
+	CoroutineTask<void> Captain::init(Scene& scene, PhysicsSystem2D& physicsSystem, IGraphicsResourceFactory& resourceFactory, ResourceManager& resourceManager, World2D& world) {
 		addComponent<TransformComponent2D>();
 
 		auto& capsuleComponent = addComponent<RigidBodyComponent2D>();
@@ -29,7 +29,7 @@ namespace Sample {
 		{
 			auto& captainSprite = addComponent<SpriteComponent>();
 			// TODO: also return ids to the pool
-			captainSprite.init(scene.makeId());
+			captainSprite.init(scene.makeId(), resourceFactory);
 			captainSprite.offset = { 0, -0.05f };
 			captainSprite.size = { 1.6f, 1 };
 		}

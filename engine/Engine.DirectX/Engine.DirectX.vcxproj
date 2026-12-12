@@ -92,9 +92,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="src\engine\directx\rendering\DxObjectParametersBuffer.h" />
-    <ClInclude Include="src\engine\directx\rendering\IdStreamFactory.h" />
-    <ClInclude Include="src\engine\directx\shader\compiler\CompilerIncludeDXC.h" />
     <ClInclude Include="src\Ghurund.Engine.DirectX.h" />
     <ClInclude Include="src\engine\directx\CommandList.h" />
     <ClInclude Include="src\engine\directx\DirectXTypes.h" />
@@ -122,6 +119,8 @@
     <ClInclude Include="src\engine\directx\imgui\ImGuiFeature.h" />
     <ClInclude Include="src\engine\directx\imgui\ImGuiFeatureFactory.h" />
     <ClInclude Include="src\engine\directx\imgui\ImGuiSystem.h" />
+    <ClInclude Include="src\engine\directx\material\DxMaterialLoader.h" />
+    <ClInclude Include="src\engine\directx\material\DxMaterial.h" />
     <ClInclude Include="src\engine\directx\memory\DxGPUMemoryManager.h" />
     <ClInclude Include="src\engine\directx\memory\GPUResourcePointer.h" />
     <ClInclude Include="src\engine\directx\memory\HeapAllocator.h" />
@@ -130,14 +129,17 @@
     <ClInclude Include="src\engine\directx\rendering\DxGraphicsCommandList.h" />
     <ClInclude Include="src\engine\directx\rendering\DxGraphicsShader.h" />
     <ClInclude Include="src\engine\directx\rendering\DxGraphicsShaderLoader.h" />
+    <ClInclude Include="src\engine\directx\rendering\DxObjectParametersBuffer.h" />
     <ClInclude Include="src\engine\directx\rendering\DxRenderer.h" />
     <ClInclude Include="src\engine\directx\rendering\DxRenderingContext.h" />
+    <ClInclude Include="src\engine\directx\rendering\IdStreamFactory.h" />
     <ClInclude Include="src\engine\directx\resource\DxGraphicsResourceFactory.h" />
     <ClInclude Include="src\engine\directx\shader\DxConstantBuffer.h" />
     <ClInclude Include="src\engine\directx\shader\DxConstantCollection.h" />
     <ClInclude Include="src\engine\directx\shader\DxShaderSource.h" />
     <ClInclude Include="src\engine\directx\shader\DxShaderType.h" />
     <ClInclude Include="src\engine\directx\shader\compiler\CompilationTarget.h" />
+    <ClInclude Include="src\engine\directx\shader\compiler\CompilerIncludeDXC.h" />
     <ClInclude Include="src\engine\directx\shader\compiler\CompilerIncludeFXC.h" />
     <ClInclude Include="src\engine\directx\shader\compiler\DxCompilationException.h" />
     <ClInclude Include="src\engine\directx\shader\compiler\DxEntrypointNotFoundException.h" />
@@ -161,9 +163,6 @@
     <ClCompile Include="src\engine\directx\DxGraphicsFeature.cpp" />
     <ClCompile Include="src\engine\directx\Fence.cpp" />
     <ClCompile Include="src\engine\directx\Frame.cpp" />
-    <ClCompile Include="src\engine\directx\rendering\DxObjectParametersBuffer.cpp" />
-    <ClCompile Include="src\engine\directx\rendering\IdStreamFactory.cpp" />
-    <ClCompile Include="src\engine\directx\shader\compiler\CompilerIncludeDXC.cpp" />
     <ClCompile Include="src\engine\directx\SwapChain.cpp" />
     <ClCompile Include="src\engine\directx\adapter\AdapterOutput.cpp" />
     <ClCompile Include="src\engine\directx\adapter\DisplayMode.cpp" />
@@ -178,6 +177,8 @@
     <ClCompile Include="src\engine\directx\cubemap\DxCubeMapLoader.cpp" />
     <ClCompile Include="src\engine\directx\imgui\ImGuiFeature.cpp" />
     <ClCompile Include="src\engine\directx\imgui\ImGuiSystem.cpp" />
+    <ClCompile Include="src\engine\directx\material\DxMaterialLoader.cpp" />
+    <ClCompile Include="src\engine\directx\material\DxMaterial.cpp" />
     <ClCompile Include="src\engine\directx\memory\DxGPUMemoryManager.cpp" />
     <ClCompile Include="src\engine\directx\memory\GPUResourcePointer.cpp" />
     <ClCompile Include="src\engine\directx\memory\HeapAllocator.cpp" />
@@ -186,12 +187,15 @@
     <ClCompile Include="src\engine\directx\rendering\DxGraphicsCommandList.cpp" />
     <ClCompile Include="src\engine\directx\rendering\DxGraphicsShader.cpp" />
     <ClCompile Include="src\engine\directx\rendering\DxGraphicsShaderLoader.cpp" />
+    <ClCompile Include="src\engine\directx\rendering\DxObjectParametersBuffer.cpp" />
     <ClCompile Include="src\engine\directx\rendering\DxRenderer.cpp" />
     <ClCompile Include="src\engine\directx\rendering\DxRenderingContext.cpp" />
+    <ClCompile Include="src\engine\directx\rendering\IdStreamFactory.cpp" />
     <ClCompile Include="src\engine\directx\shader\DxConstantBuffer.cpp" />
     <ClCompile Include="src\engine\directx\shader\DxConstantCollection.cpp" />
     <ClCompile Include="src\engine\directx\shader\DxShaderType.cpp" />
     <ClCompile Include="src\engine\directx\shader\compiler\CompilationTarget.cpp" />
+    <ClCompile Include="src\engine\directx\shader\compiler\CompilerIncludeDXC.cpp" />
     <ClCompile Include="src\engine\directx\shader\compiler\CompilerIncludeFXC.cpp" />
     <ClCompile Include="src\engine\directx\shader\compiler\DxShaderCompiler.cpp" />
     <ClCompile Include="src\engine\directx\shader\variables\BufferConstantField.cpp" />

@@ -25,7 +25,7 @@ namespace Ghurund::Engine::_2D {
         RenderGroup group = DrawGroup();
         group.Camera = camera;
 
-        auto view = world.Scene->entityRegistry.view<TransformComponent2D, SpriteComponent>().each();
+        auto view = world.Scene->entityRegistry.view<const TransformComponent2D, SpriteComponent>().each();
         for (auto [id, transform, sprite] : view) {
             if (!sprite.Mesh || !sprite.Material)
                 continue;

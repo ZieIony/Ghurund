@@ -1,6 +1,5 @@
 #pragma once
 
-#include "engine/directx/cubemap/DxCubeMap.h"
 #include "engine/directx/mesh/DxMesh.h"
 #include "engine/directx/texture/DxTexture.h"
 #include "engine/resource/IGraphicsResourceFactory.h"
@@ -43,6 +42,11 @@ namespace Ghurund::Engine::DirectX {
 			texture->Images = images;
 			texture->init(memoryManager, graphics);
 			return texture;
+		}
+
+		[[nodiscard]]
+		virtual ConstantBuffer* makeConstantBuffer(size_t size, InRange<uint8_t, 1, 3> frames = 1) override {
+			return memoryManager.makeConstantBuffer(size, frames);
 		}
 	};
 }

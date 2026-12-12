@@ -16,8 +16,8 @@ namespace Ghurund::UI {
 			return;
 		for (auto& param : themeParameters) {
 			if (param.type == ThemeParameterType::COLOR) {
-				Float4Input* input = (Float4Input*)getShader(MaterialVariantType::UNLIT)->Inputs.get(param.name);
-				input->Value = theme->Colors.get(param.key).toFloat4();
+				auto v = theme->Colors.get(param.key).toFloat4();
+				setValue(param.name, &v);
 			} else {
 				// TODO: dimensions
 			}

@@ -17,13 +17,13 @@ namespace Ghurund::UI {
 			iconView.set((Ghurund::UI::ImageView*)layoutControl->find("icon"));
 			iconView->addReference();
 			if (iconView->Material)
-				checkedParameter2 = (FloatInput*)iconView->Material->getShader(MaterialVariantType::UNLIT)->Inputs.get("checked");
+				checkedParameter2 = iconView->Material->getValueInput("checked");
 		}
 	}
 	
 	void CheckBoxRadio::onMaterialChanged() {
 		if (material != nullptr) {
-			checkedParameter = (FloatInput*)material->getShader(MaterialVariantType::UNLIT)->Inputs.get("checked");
+			checkedParameter = material->getValueInput("checked");
 		} else {
 			checkedParameter = nullptr;
 		}

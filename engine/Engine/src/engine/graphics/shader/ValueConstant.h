@@ -12,7 +12,6 @@ namespace Ghurund::Engine {
 	class ValueConstant {
 	private:
 		const void* defaultValue;
-		void* value = nullptr;
 
 	public:
 		const AString name;
@@ -30,7 +29,6 @@ namespace Ghurund::Engine {
 			type(type),
 			size(size),
 			offset(offset),
-			value(ghnew uint8_t[size]),
 			defaultValue([&]->const void* {
 				if (defaultValue != nullptr) {
 					void* copy = ghnew int8_t[size];
@@ -47,15 +45,10 @@ namespace Ghurund::Engine {
 			type(other.type),
 			size(other.size),
 			offset(other.offset),
-			value([&]->void* {
-				auto copy = ghnew uint8_t[size];
-				memcpy(copy, other.value, size);
-				return copy;
-			}()),
 			defaultValue([&]->const void* {
 			if (other.defaultValue != nullptr) {
-				void* copy = ghnew int8_t[size];
-				memcpy(copy, other.defaultValue, size);
+				void* copy = ghnew int8_t[other.size];
+				memcpy(copy, other.defaultValue, other.size);
 				return copy;
 			} else {
 				return nullptr;
@@ -68,26 +61,13 @@ namespace Ghurund::Engine {
 			type(other.type),
 			size(other.size),
 			offset(other.offset),
-			value(other.value),
 			defaultValue(other.defaultValue) {
-			other.value = nullptr;
 			other.defaultValue = nullptr;
 		}
 
 		~ValueConstant() {
-			delete value;
 			delete defaultValue;
 		}
-
-		inline const void* getValue() const {
-			return value;
-		}
-
-		inline void setValue(const void* value) {
-			memcpy(this->value, value, size);
-		}
-
-		__declspec(property(get = getValue, put = setValue)) const void* Value;
 
 		inline const void* getDefaultValue() const {
 			return defaultValue;

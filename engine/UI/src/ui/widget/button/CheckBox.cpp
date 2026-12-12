@@ -6,10 +6,11 @@ namespace Ghurund::UI {
 
 	void CheckBox::onStateChanged() {
 		__super::onStateChanged();
+		auto v = checked ? 1.0f : 0.0f;
 		if (checkedParameter)
-			checkedParameter->Value = checked;
+			checkedParameter->Value = &v;
 		if (checkedParameter2)
-			checkedParameter2->Value = checked;
+			checkedParameter2->Value = &v;
 	}
 
 	const Ghurund::Core::Type& CheckBox::GET_TYPE() {

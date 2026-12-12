@@ -3,8 +3,6 @@
 
 #include "DxConstantBuffer.h"
 
-#include "engine/directx/cubemap/DxCubeMap.h"
-#include "engine/directx/texture/DxTexture.h"
 #include "engine/graphics/rendering/GlobalParameters.h"
 
 namespace Ghurund::Engine::DirectX {
@@ -43,72 +41,5 @@ namespace Ghurund::Engine::DirectX {
 		}
 		for (auto& t : uavConstantInfos)
 			uavConstants.add(TextureConstant(t->Name, t->BindSlot));
-	}
-
-	void DxConstantCollection::apply(
-		CommandList& commandList,
-		DxConstantBuffer& globalParameters,
-		DxObjectParametersBuffer& objectParameters
-	) {
-		if (globalParametersSlot != INVALID_SLOT)
-			globalParameters.apply(commandList, globalParametersSlot);
-		if (objectParametersSlot != INVALID_SLOT)
-			objectParameters.apply(commandList, objectParametersSlot);
-
-		apply(commandList);
-	}
-
-	void DxConstantCollection::apply(CommandList& commandList) {
-		for (size_t i = 0; i < bufferConstants.Size; i++) {
-			DxConstantBuffer* buffer = (DxConstantBuffer*)bufferConstants[i].constantBuffer;
-#ifdef _DEBUG
-			if (!buffer) {
-				auto text = std::format(_T("No value for constant '{}'.\n"), bufferConstants[i].name);
-				Logger::logOnce(LogType::WARNING, text.c_str(), (uint32_t)i);
-				continue;
-			}
-#endif
-			if (buffer)
-				buffer->apply(commandList, bufferConstants[i].bindSlot);
-		}
-
-		for (size_t i = 0; i < textureConstants.Size; i++) {
-			DxTexture* texture = (DxTexture*)textureConstants[i].Value;
-#ifdef _DEBUG
-			if (!texture) {
-				auto text = std::format(_T("No value for constant '{}'.\n"), textureConstants[i].name);
-				Logger::logOnce(LogType::WARNING, text.c_str(), (uint32_t)i);
-				continue;
-			}
-#endif
-			if (texture)
-				texture->apply(commandList, textureConstants[i].bindSlot);
-		}
-
-		for (size_t i = 0; i < cubeMapConstants.Size; i++) {
-			DxCubeMap* cubeMap = (DxCubeMap*)cubeMapConstants[i].Value;
-#ifdef _DEBUG
-			if (!cubeMap) {
-				auto text = std::format(_T("No value for constant '{}'.\n"), cubeMapConstants[i].name);
-				Logger::logOnce(LogType::WARNING, text.c_str(), (uint32_t)i);
-				continue;
-			}
-#endif
-			if (cubeMap)
-				cubeMap->apply(commandList, cubeMapConstants[i].bindSlot);
-		}
-
-		for (size_t i = 0; i < uavConstants.Size; i++) {
-			DxTexture* texture = (DxTexture*)uavConstants[i].Value;
-#ifdef _DEBUG
-			if (!texture) {
-				auto text = std::format(_T("No value for constant '{}'.\n"), uavConstants[i].name);
-				Logger::logOnce(LogType::WARNING, text.c_str(), (uint32_t)i);
-				continue;
-			}
-#endif
-			if (texture)
-				texture->apply(commandList, uavConstants[i].bindSlot);
-		}
 	}
 }

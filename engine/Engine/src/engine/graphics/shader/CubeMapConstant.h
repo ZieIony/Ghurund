@@ -1,31 +1,12 @@
 #pragma once
 
-#include "engine/graphics/CubeMap/ICubeMap.h"
+#include "core/string/String.h"
+
+#include <cstdint>
 
 namespace Ghurund::Engine {
-	class CubeMapConstant {
-	private:
-		const ICubeMap* value = nullptr;
-
-	public:
+	struct CubeMapConstant {
 		const AString name;
 		const uint32_t bindSlot;
-
-		CubeMapConstant(const AString& name, uint32_t bindSlot):name(name), bindSlot(bindSlot) {}
-
-		~CubeMapConstant() {
-			if (value)
-				value->release();
-		}
-
-		inline const ICubeMap* getValue() {
-			return value;
-		}
-
-		inline void setValue(const ICubeMap* value) {
-			setPointer(this->value, value);
-		}
-
-		__declspec(property(get = getValue, put = setValue)) const ICubeMap* Value;
 	};
 }

@@ -21,6 +21,7 @@ namespace Ghurund::Engine {
 
 	private:
 		ResourceManager& resourceManager;
+		IGraphicsResourceFactory& resourceFactory;
 		Material* defaultMaterial = nullptr;
 
 	protected:
@@ -32,7 +33,17 @@ namespace Ghurund::Engine {
 			LoadOptions options
 		) override;
 
-		virtual CoroutineTask<void> onLoadParameter(Material& material, const DirectoryPath& workingDir, MaterialInput& input, const AString& value);
+		virtual CoroutineTask<void> onLoadConstant(Material& material, const DirectoryPath& workingDir, ValueConstant& constant, const AString& value);
+
+		virtual CoroutineTask<void> onLoadConstant(Material& material, const DirectoryPath& workingDir, TextureConstant& constant, const AString& value);
+
+		virtual CoroutineTask<void> onLoadConstant(Material& material, const DirectoryPath& workingDir, CubeMapConstant& constant, const AString& value);
+
+		[[nodiscard]]
+		virtual CoroutineTask<void> init_internal(Material& material) override {
+			material.init(resourceFactory, 1);
+			co_return;
+		}
 
 		[[nodiscard]]
 		virtual CoroutineTask<void> unload_internal(Material& resource) {
@@ -49,9 +60,13 @@ namespace Ghurund::Engine {
 		) const override;
 
 	public:
-		MaterialLoader(ResourceManager& resourceManager):resourceManager(resourceManager) {}
+		MaterialLoader(
+			ResourceManager& resourceManager,
+			IGraphicsResourceFactory& resourceFactory
+		):resourceManager(resourceManager), resourceFactory(resourceFactory) {
+		}
 
-		~MaterialLoader() {
+		~MaterialLoader() = 0 {
 			if (defaultMaterial)
 				defaultMaterial->release();
 		}

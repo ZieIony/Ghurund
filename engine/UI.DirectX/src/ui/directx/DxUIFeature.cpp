@@ -31,12 +31,12 @@ namespace Ghurund::UI::DirectX {
         auto textStyleLoader = makeIntrusive<TextStyleLoader>(resourceManager);
         resourceManager.Loaders.set<TextStyle>(textStyleLoader.ref());
 
-        auto materialLoader = makeIntrusive<UIMaterialLoader>(resourceManager);
-        resourceManager.Loaders.set<UIMaterial>(materialLoader.ref());
+        //auto materialLoader = makeIntrusive<UIMaterialLoader>(resourceManager);
+        //resourceManager.Loaders.set<UIMaterial>(materialLoader.ref());
 
-        layoutLoader = makeIntrusive<Ghurund::UI::LayoutLoader>(resourceManager, *constraintFactory);
-        layoutLoader->PropertyLoaders.add(std::make_unique<UIMaterialPropertyLoader>(resourceManager, materialLoader.ref()));
-        resourceManager.Loaders.set<Control>(layoutLoader.ref());
+        //layoutLoader = makeIntrusive<Ghurund::UI::LayoutLoader>(resourceManager, *constraintFactory);
+        //layoutLoader->PropertyLoaders.add(std::make_unique<UIMaterialPropertyLoader>(resourceManager, materialLoader.ref()));
+        //resourceManager.Loaders.set<Control>(layoutLoader.ref());
 
         co_return;
     }

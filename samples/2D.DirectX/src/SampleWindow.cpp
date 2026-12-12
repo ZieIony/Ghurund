@@ -58,6 +58,7 @@ namespace Sample {
 		co_await captain.init(
 			*world->Scene,
 			*Systems.get<PhysicsSystem2D>(),
+			graphicsFeature->ResourceFactory,
 			app.ResourceManager,
 			*world
 		);

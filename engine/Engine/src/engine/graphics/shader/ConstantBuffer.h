@@ -1,19 +1,43 @@
 #pragma once
 
-#include "core/object/RefCountedObject.h"
+#include "core/InRange.h"
 
 namespace Ghurund::Engine {
 	using namespace Ghurund::Core;
 
-	class ConstantBuffer: public RefCountedObject {
-	private:
-	public:
-		virtual ~ConstantBuffer() = 0 {}
+	class ConstantBuffer {
+	protected:
+		Buffer* buffer = nullptr;
 
-		virtual size_t getSize() const = 0;
+	public:
+		virtual ~ConstantBuffer() = 0 {
+			deinit();
+		}
+
+		inline void init(InRange<size_t, 1> size) {
+			buffer = ghnew Buffer(size);
+		}
+
+		inline void deinit() {
+			delete buffer;
+			buffer = nullptr;
+		}
+
+		inline size_t getSize() const {
+			return buffer->Size;
+		}
 
 		__declspec(property(get = getSize)) size_t Size;
 
-		virtual void setValue(const void* value, size_t size, size_t offset) = 0;
+		inline void setData(const void* data) {
+			memcpy((uint8_t*)buffer->Data, data, buffer->Size);
+		}
+
+		inline void setValue(const void* value, size_t size, size_t offset) {
+#ifdef _DEBUG
+			_ASSERTE(offset + size <= Size);
+#endif
+			memcpy((uint8_t*)buffer->Data + offset, value, size);
+		}
 	};
 }

@@ -17,15 +17,14 @@ namespace Ghurund::Engine::DirectX {
 		Ghurund::Engine::DirectX::DxGraphics& graphics;
 		IdStreamFactory idStreamFactory;
 		DxGPUMemoryManager& memoryManager;
-		Array<DxConstantBuffer*> globalParameters = FRAME_COUNT;
-		Array<DxObjectParametersBuffer*> objectParameters = FRAME_COUNT;
-		uint32_t currentFrame = 0;
+		DxConstantBuffer* globalParameters = nullptr;
+		DxObjectParametersBuffer* objectParameters = nullptr;
 
 		inline void uninitDxRenderingContext() {
-			for (auto& item : globalParameters)
-				safeRelease(item);
-			for (auto& item : objectParameters)
-				delete item;
+			delete globalParameters;
+			globalParameters = nullptr;
+			delete objectParameters;
+			objectParameters = nullptr;
 			delete swapChain;
 			swapChain = nullptr;
 		}

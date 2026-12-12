@@ -43,7 +43,7 @@ namespace Ghurund::Engine::DirectX {
 		bool rsChanged = commandList.setRootSignature(rootSignature);
 		bool psChanged = commandList.setPipelineState(pipelineState);
 
-		((DxConstantCollection*)constants)->apply(commandList);
+		//((DxConstantCollection*)constants)->apply(commandList);
 
 		return rsChanged || psChanged;
 	}

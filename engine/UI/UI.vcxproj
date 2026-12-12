@@ -200,7 +200,6 @@
     <ClInclude Include="src\ui\material\UIMaterial.h" />
     <ClInclude Include="src\ui\material\UIMaterialLoader.h" />
     <ClInclude Include="src\ui\material\UIMaterialPropertyLoader.h" />
-    <ClInclude Include="src\ui\material\UIMaterials.h" />
     <ClInclude Include="src\ui\shader\IUIShaderProvider.h" />
     <ClInclude Include="src\ui\text\CharacterInfo.h" />
     <ClInclude Include="src\ui\text\DocumentElement.h" />
@@ -277,12 +276,12 @@
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="src\ui\Alignment.cpp" />
-    <ClCompile Include="src\ui\animation\Animator.cpp" />
     <ClCompile Include="src\ui\Binding.cpp" />
     <ClCompile Include="src\ui\RootView.cpp" />
     <ClCompile Include="src\ui\UIContext.cpp" />
     <ClCompile Include="src\ui\UILayer.cpp" />
     <ClCompile Include="src\ui\adapter\AdapterLayout.cpp" />
+    <ClCompile Include="src\ui\animation\Animator.cpp" />
     <ClCompile Include="src\ui\constraint\AnimatedConstraint.cpp" />
     <ClCompile Include="src\ui\constraint\Constraint.cpp" />
     <ClCompile Include="src\ui\constraint\ConstraintFactory.cpp" />

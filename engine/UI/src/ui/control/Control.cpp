@@ -82,19 +82,25 @@ namespace Ghurund::UI {
 	}
 
 	void Control::onStateChanged() {
-		if (focusedInput)
-			focusedInput->Value = Focused ? 1.0f : 0.0f;
+		if (focusedInput) {
+			auto v = Focused ? 1.0f : 0.0f;
+			focusedInput->Value = &v;
+		}
 	}
 
 	void Control::onMaterialChanged() {
 		if (material != nullptr) {
-			alphaInput = (FloatInput*)material->getShader(MaterialVariantType::UNLIT)->Inputs.get("alpha");
-			enabledInput = (FloatInput*)material->getShader(MaterialVariantType::UNLIT)->Inputs.get("enabled");
-			if (enabledInput)
-				enabledInput->Value = enabled ? 1.0f : 0.0f;
-			focusedInput = (FloatInput*)material->getShader(MaterialVariantType::UNLIT)->Inputs.get("focused");
-			if (focusedInput)
-				focusedInput->Value = Focused ? 1.0f : 0.0f;
+			alphaInput = material->getValueInput("alpha");
+			enabledInput = material->getValueInput("enabled");
+			if (enabledInput) {
+				auto v = enabled ? 1.0f : 0.0f;
+				enabledInput->Value = &v;
+			}
+			focusedInput = material->getValueInput("focused");
+			if (focusedInput) {
+				auto v = Focused ? 1.0f : 0.0f;
+				focusedInput->Value = &v;
+			}
 		} else {
 			alphaInput = nullptr;
 			enabledInput = nullptr;
@@ -116,7 +122,7 @@ namespace Ghurund::UI {
 			return;
 		material->UIInputs.Position = parentPosition + position;
 		material->UIInputs.Size = { Size.Width, Size.Height };
-		alphaInput->Value = alpha;
+		alphaInput->Value = &alpha;
 		//group.objects.add(DrawPacket(mesh.get(), material.get(), 0));
 	}
 
