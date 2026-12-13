@@ -27,10 +27,12 @@ namespace Ghurund::Engine::_2D {
 		TextureInput* colorTextureInput;
 		ValueInput* tintInput;
 		ValueInput* alphaInput;
+		ValueInput* flipInput;
 
 		ITexture* colorTexture = nullptr;
 		Color tint = Colors::WHITE;
 		float alpha = 1.0f;
+		bool flipHorizontally = false, flipVertically = false;
 
 	public:
 		XMFLOAT2 offset = { 0, 0 };
@@ -116,6 +118,34 @@ namespace Ghurund::Engine::_2D {
 		}
 
 		__declspec(property(get = getAlpha, put = setAlpha)) float Alpha;
+
+		inline bool getFlipHorizontally() const {
+			return flipHorizontally;
+		}
+
+		inline void setFlipHorizontally(bool flip) {
+			this->flipHorizontally = flip;
+			if (flipInput) {
+				XMFLOAT2 v = { flipHorizontally ? -1.0f : 1.0f, flipVertically ? -1.0f : 1.0f };
+				flipInput->Value = &v;
+			}
+		}
+
+		__declspec(property(get = getFlipHorizontally, put = setFlipHorizontally)) bool FlipHorizontally;
+
+		inline bool getFlipVertically() const {
+			return flipVertically;
+		}
+
+		inline void setFlipVertically(bool flip) {
+			this->flipVertically = flip;
+			if (flipInput) {
+				XMFLOAT2 v = { flipHorizontally ? -1.0f : 1.0f, flipVertically ? -1.0f : 1.0f };
+				flipInput->Value = &v;
+			}
+		}
+
+		__declspec(property(get = getFlipVertically, put = setFlipVertically)) bool FlipVertically;
 
 		/*bool intersects(XMFLOAT3& pos, XMFLOAT3& dir, float& dist) {
 			return mesh->intersects(pos, dir, dist);

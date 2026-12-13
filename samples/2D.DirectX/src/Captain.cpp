@@ -27,7 +27,7 @@ namespace Sample {
 		visComponent.init(scene.makeId(), capsuleComponent);
 
 		{
-			auto& captainSprite = addComponent<SpriteComponent>();
+			auto& captainSprite = addComponent<_2D::SpriteComponent>();
 			// TODO: also return ids to the pool
 			captainSprite.init(scene.makeId(), resourceFactory);
 			captainSprite.offset = { 0, -0.05f };

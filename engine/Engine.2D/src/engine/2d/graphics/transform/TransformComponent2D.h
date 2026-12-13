@@ -58,11 +58,13 @@ namespace Ghurund::Engine::_2D {
 		}
 
 		inline void setScale(const XMFLOAT2& scale) {
+			_ASSERTE(scale.x >= 0 && scale.y >= 0);
 			this->scale.x = scale.x;
 			this->scale.y = scale.y;
 		}
 
 		inline void setScale(float x, float y) {
+			_ASSERTE(x >= 0 && y >= 0);
 			scale.x = x;
 			scale.y = y;
 		}

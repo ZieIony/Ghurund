@@ -1,8 +1,8 @@
 #pragma once
 
 #include "core/coroutine/CoroutineTask.h"
-#include "engine/2d/audio/component/AudioListenerComponent2D.h"
 #include "engine/2d/audio/component/SoundComponent2D.h"
+#include "engine/2d/graphics/sprite/SpriteComponent.h"
 #include "engine/2d/graphics/sprite/animation/SpriteAnimationComponent.h"
 #include "engine/2d/graphics/transform/TransformComponent2D.h"
 #include "engine/2d/physics/RigidBodyComponent2D.h"
@@ -34,6 +34,12 @@ namespace Sample {
 
 		__declspec(property(get = getTransform)) TransformComponent2D& Transform;
 
+		inline SpriteComponent& getSpriteComponent() {
+			return getComponent<Ghurund::Engine::_2D::SpriteComponent>();
+		}
+
+		__declspec(property(get = getSpriteComponent)) SpriteComponent& SpriteComponent;
+
 		inline SpriteAnimationComponent& getAnimatedSprite() {
 			return getComponent<SpriteAnimationComponent>();
 		}
@@ -56,12 +62,12 @@ namespace Sample {
 
 		inline void moveLeft() {
 			CapsuleComponent.applyImpulse({-1, 0});
-			Transform.Scale = { -1, 1 };
+			SpriteComponent.FlipHorizontally = true;
 		}
 
 		inline void moveRight() {
 			CapsuleComponent.applyImpulse({ 1, 0 });
-			Transform.Scale = { 1, 1 };
+			SpriteComponent.FlipHorizontally = false;
 		}
 
 		void update(const Timer& timer);

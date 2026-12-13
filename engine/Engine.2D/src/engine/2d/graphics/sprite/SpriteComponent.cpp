@@ -15,6 +15,11 @@ namespace Ghurund::Engine::_2D {
 			alphaInput = material->getValueInput("alpha");
 			if (alphaInput)
 				alphaInput->Value = &alpha;
+			flipInput = material->getValueInput("flip");
+			if (flipInput) {
+				XMFLOAT2 v = { flipHorizontally ? -1.0f : 1.0f, flipVertically ? -1.0f : 1.0f };
+				flipInput->Value = &v;
+			}
 		}
 	}
 
