@@ -24,12 +24,15 @@ namespace Ghurund::Engine::_2D {
 		Mesh* mesh = nullptr;
 
 		Material* material = nullptr;
-		TextureInput* colorTextureInput;
-		ValueInput* tintInput;
-		ValueInput* alphaInput;
-		ValueInput* flipInput;
+		TextureInput* colorTextureInput = nullptr;
+		ValueInput* topLeftTCInput = nullptr;
+		ValueInput* sizeTCInput = nullptr;
+		ValueInput* tintInput = nullptr;
+		ValueInput* alphaInput = nullptr;
+		ValueInput* flipInput = nullptr;
 
 		ITexture* colorTexture = nullptr;
+		XMFLOAT2 topLeftTC, sizeTC;
 		Color tint = Colors::WHITE;
 		float alpha = 1.0f;
 		bool flipHorizontally = false, flipVertically = false;
@@ -88,11 +91,29 @@ namespace Ghurund::Engine::_2D {
 
 		inline void setColorTexture(ITexture* colorTexture) {
 			setPointer(this->colorTexture, colorTexture);
+			topLeftTC = { 0, 0 };
+			sizeTC = { 1, 1 };
 			if (colorTextureInput)
 				colorTextureInput->setTexture(colorTexture);
+			if (topLeftTCInput)
+				topLeftTCInput->setValue(&topLeftTC);
+			if (sizeTCInput)
+				sizeTCInput->setValue(&sizeTC);
 		}
 
 		__declspec(property(get = getColorTexture, put = setColorTexture)) ITexture* ColorTexture;
+
+		inline void setColorTexture(ITexture* colorTexture, XMFLOAT2 topLeftTC, XMFLOAT2 sizeTC) {
+			setPointer(this->colorTexture, colorTexture);
+			this->topLeftTC = topLeftTC;
+			this->sizeTC = sizeTC;
+			if (colorTextureInput)
+				colorTextureInput->setTexture(colorTexture);
+			if (topLeftTCInput)
+				topLeftTCInput->setValue(&topLeftTC);
+			if (sizeTCInput)
+				sizeTCInput->setValue(&sizeTC);
+		}
 
 		inline const Color& getTint() const {
 			return tint;

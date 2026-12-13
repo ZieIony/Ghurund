@@ -20,6 +20,12 @@ namespace Ghurund::Engine::_2D {
 				XMFLOAT2 v = { flipHorizontally ? -1.0f : 1.0f, flipVertically ? -1.0f : 1.0f };
 				flipInput->Value = &v;
 			}
+			topLeftTCInput = material->getValueInput("topLeftTC");
+			if (topLeftTCInput)
+				topLeftTCInput->setValue(&topLeftTC);
+			sizeTCInput = material->getValueInput("sizeTC");
+			if (sizeTCInput)
+				sizeTCInput->setValue(&sizeTC);
 		}
 	}
 
